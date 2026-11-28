@@ -246,6 +246,11 @@ const sizeWhy = {
   'compress-image-to-1mb': 'Πολλοί ιστότοποι και υπηρεσίες email περιορίζουν τα συνημμένα γύρω στο 1 MB ανά εικόνα.',
   'compress-jpeg-to-100kb': 'Τα JPEG από το κινητό είναι συνήθως 2–5 MB, πολύ πάνω από τα 100 KB που επιτρέπουν πολλές φόρμες.',
   'compress-jpeg-to-200kb': 'Τα JPEG από το κινητό είναι συνήθως 2–5 MB, πολύ πάνω από τα 200 KB που επιτρέπουν πολλές φόρμες.',
+  'compress-image-to-10kb': 'Κάποιες δημόσιες πύλες, ιστότοποι εξετάσεων και αιτήσεις βίζας δέχονται υπογραφές και φωτογραφίες διαβατηρίου μόνο κάτω από 10 KB.',
+  'compress-image-to-30kb': 'Οι εγγραφές σε εξετάσεις και οι αιτήσεις εργασίας βάζουν συχνά όριο 30 KB για φωτογραφίες και υπογραφές.',
+  'compress-image-to-2mb': 'Πολλοί ιστότοποι, πλατφόρμες αγορών και υπηρεσίες email περιορίζουν τις εικόνες στα 2 MB.',
+  'compress-jpeg-to-50kb': 'Τα JPEG από το κινητό είναι συνήθως 2–5 MB, πολύ πάνω από τα 50 KB που επιτρέπουν πολλές φόρμες.',
+  'compress-jpeg-to-500kb': 'Τα JPEG από το κινητό είναι συνήθως 2–5 MB, πολύ πάνω από τα 500 KB που επιτρέπουν πολλοί ιστότοποι και φόρουμ.',
 };
 function size(t, [, kb, jpeg]) {
   const L = kb >= 1000 ? `${kb / 1000} MB` : `${kb} KB`;
@@ -274,6 +279,10 @@ const sites = {
   'resize-image-for-youtube-thumbnail': ['resize-image-for-youtube-thumbnail', 'μικρογραφία YouTube', 'Το YouTube προτείνει μικρογραφίες 1280 × 720 pixel (16:9) και κάτω από 2 MB.', 'Ξεκινήστε από μια ευρεία εικόνα 16:9 για να μην παραμορφωθεί.'],
   'resize-image-for-facebook-cover': ['resize-image-for-facebook-cover', 'εξώφυλλο Facebook', 'Οι φωτογραφίες εξωφύλλου στο Facebook εμφανίζονται σε 851 × 315 pixel στους υπολογιστές.', 'Διαλέξτε μια φαρδιά εικόνα ή αδειάστε το ύψος για να κρατήσει το σχήμα της.'],
   'resize-image-for-twitter-header': ['resize-image-for-twitter-header', 'κεφαλίδα X (Twitter)', 'Οι εικόνες κεφαλίδας στο X (Twitter) είναι 1500 × 500 pixel.', 'Χρησιμοποιήστε μια φαρδιά εικόνα 3:1 ή αδειάστε το ύψος για να κρατήσει το σχήμα της.'],
+  'resize-image-for-instagram-story': ['resize-image-for-instagram-story', 'Instagram Story', 'Τα Instagram Stories και τα εξώφυλλα των Reels είναι 1080 × 1920 pixel (9:16).', 'Ξεκινήστε από μια κάθετη φωτογραφία 9:16 ή σβήστε το ύψος για να κρατήσει το σχήμα της.'],
+  'resize-image-for-youtube-banner': ['resize-image-for-youtube-banner', 'banner YouTube', 'Το YouTube προτείνει banner καναλιού 2560 × 1440 pixel. Κρατήστε κείμενο και λογότυπο στην κεντρική περιοχή 1546 × 423 για να φαίνονται στο κινητό.', 'Χρησιμοποιήστε μια ευρεία εικόνα 16:9 για να μην παραμορφωθεί.'],
+  'resize-image-for-linkedin-banner': ['resize-image-for-linkedin-banner', 'banner LinkedIn', 'Η φωτογραφία φόντου στο προφίλ του LinkedIn είναι 1584 × 396 pixel (4:1).', 'Χρησιμοποιήστε μια φαρδιά εικόνα ή σβήστε το ύψος για να κρατήσει το σχήμα της.'],
+  'resize-image-for-pinterest': ['resize-image-for-pinterest', 'pin Pinterest', 'Το Pinterest προτείνει pin 1000 × 1500 pixel (2:3). Τα ψηλά pin πιάνουν περισσότερο χώρο στη ροή.', 'Ξεκινήστε από μια κάθετη εικόνα 2:3 ή σβήστε το ύψος για να κρατήσει το σχήμα της.'],
 };
 function site(t, [, , w, h]) {
   const [slug, name, why, tip] = sites[t.slug];

@@ -485,6 +485,11 @@ export const tools = [
   toSize(1000, false, 'Many sites and email services cap attachments around 1 MB per image.'),
   toSize(100, true, 'Phone JPEGs are usually 2–5 MB, far over the 100 KB many forms allow.'),
   toSize(200, true, 'Phone JPEGs are usually 2–5 MB, far over the 200 KB many forms allow.'),
+  toSize(10, false, 'Some government portals, exam sites and visa forms only accept signatures and passport photos under 10 KB.'),
+  toSize(30, false, 'Exam registrations and job application forms often set a 30 KB limit for photos and signatures.'),
+  toSize(2000, false, 'Many websites, marketplaces and email services cap image uploads at 2 MB.'),
+  toSize(50, true, 'Phone JPEGs are usually 2–5 MB, far over the 50 KB many application forms allow.'),
+  toSize(500, true, 'Phone JPEGs are usually 2–5 MB, far over the 500 KB many websites and forums allow.'),
   {
     slug: 'compress-photo-for-email', cat: 'size', family: 'image', mode: 'compress', maxw: 1600, to: 'jpg', accept: 'image/*',
     name: 'Compress Photos for Email', blurb: 'Make photos small enough to attach',
@@ -506,4 +511,8 @@ export const tools = [
   forSite('resize-image-for-youtube-thumbnail', 'a YouTube thumbnail', 1280, 720, 'YouTube recommends thumbnails of 1280 × 720 pixels (16:9) and under 2 MB.', 'Start from a widescreen 16:9 image so it is not stretched.'),
   forSite('resize-image-for-facebook-cover', 'a Facebook cover photo', 851, 315, 'Facebook cover photos display at 851 × 315 pixels on computers.', 'Pick a wide image, or clear the height to keep its shape.'),
   forSite('resize-image-for-twitter-header', 'an X (Twitter) header', 1500, 500, 'X (Twitter) header images are 1500 × 500 pixels.', 'Use a wide 3:1 image, or clear the height to keep its shape.'),
+  forSite('resize-image-for-instagram-story', 'an Instagram Story', 1080, 1920, 'Instagram Stories and Reels covers are 1080 × 1920 pixels (9:16).', 'Start from a tall 9:16 photo, or clear the height to keep its shape.'),
+  forSite('resize-image-for-youtube-banner', 'a YouTube banner', 2560, 1440, 'YouTube recommends channel banners of 2560 × 1440 pixels. Keep text and logos in the middle 1546 × 423 area so they show on phones.', 'Use a wide 16:9 image so it is not stretched.'),
+  forSite('resize-image-for-linkedin-banner', 'a LinkedIn banner', 1584, 396, 'LinkedIn profile background photos are 1584 × 396 pixels (4:1).', 'Use a wide image, or clear the height to keep its shape.'),
+  forSite('resize-image-for-pinterest', 'a Pinterest pin', 1000, 1500, 'Pinterest recommends pins of 1000 × 1500 pixels (2:3). Tall pins take up more space in the feed.', 'Start from a tall 2:3 image, or clear the height to keep its shape.'),
 ];

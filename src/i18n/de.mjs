@@ -245,6 +245,11 @@ const sizeWhy = {
   'compress-image-to-1mb': 'Viele Websites und E-Mail-Dienste begrenzen Anhänge auf etwa 1 MB pro Bild.',
   'compress-jpeg-to-100kb': 'Handy-JPEGs sind meist 2–5 MB groß, weit mehr als die 100 KB, die viele Formulare erlauben.',
   'compress-jpeg-to-200kb': 'Handy-JPEGs sind meist 2–5 MB groß, weit mehr als die 200 KB, die viele Formulare erlauben.',
+  'compress-image-to-10kb': 'Manche Behördenportale, Prüfungsseiten und Visumformulare akzeptieren Unterschriften und Passfotos nur unter 10 KB.',
+  'compress-image-to-30kb': 'Prüfungsanmeldungen und Bewerbungsformulare setzen für Fotos und Unterschriften oft eine Grenze von 30 KB.',
+  'compress-image-to-2mb': 'Viele Websites, Marktplätze und E-Mail-Dienste begrenzen Bild-Uploads auf 2 MB.',
+  'compress-jpeg-to-50kb': 'Handy-JPEGs sind meist 2–5 MB groß, weit mehr als die 50 KB, die viele Antragsformulare erlauben.',
+  'compress-jpeg-to-500kb': 'Handy-JPEGs sind meist 2–5 MB groß, weit mehr als die 500 KB, die viele Websites und Foren erlauben.',
 };
 function size(t, [, kb, jpeg]) {
   const L = kb >= 1000 ? `${kb / 1000} MB` : `${kb} KB`;
@@ -273,6 +278,10 @@ const sites = {
   'resize-image-for-youtube-thumbnail': ['bildgroesse-fuer-youtube-thumbnails-aendern', 'YouTube-Thumbnails', 'YouTube empfiehlt Thumbnails mit 1280 × 720 Pixeln (16:9) und unter 2 MB.', 'Nimm am besten ein Bild im Breitbildformat 16:9, damit nichts verzerrt wird.'],
   'resize-image-for-facebook-cover': ['bildgroesse-fuer-facebook-titelbilder-aendern', 'Facebook-Titelbilder', 'Facebook-Titelbilder werden auf Computern mit 851 × 315 Pixeln angezeigt.', 'Nimm ein breites Bild oder lösch die Höhe, damit die Form erhalten bleibt.'],
   'resize-image-for-twitter-header': ['bildgroesse-fuer-x-twitter-header-aendern', 'X-Headerbilder (Twitter)', 'Headerbilder auf X (Twitter) sind 1500 × 500 Pixel groß.', 'Nimm ein breites Bild im Format 3:1 oder lösch die Höhe, damit die Form erhalten bleibt.'],
+  'resize-image-for-instagram-story': ['bildgroesse-fuer-instagram-storys-aendern', 'Instagram-Storys', 'Instagram-Storys und Reels-Titelbilder sind 1080 × 1920 Pixel groß (9:16).', 'Nimm am besten ein Foto im Hochformat 9:16 oder lösch die Höhe, damit die Form erhalten bleibt.'],
+  'resize-image-for-youtube-banner': ['bildgroesse-fuer-youtube-banner-aendern', 'YouTube-Banner', 'YouTube empfiehlt Kanalbanner mit 2560 × 1440 Pixeln. Text und Logos gehören in den mittleren Bereich von 1546 × 423, damit sie auch auf Handys zu sehen sind.', 'Nimm ein breites Bild im Format 16:9, damit nichts verzerrt wird.'],
+  'resize-image-for-linkedin-banner': ['bildgroesse-fuer-linkedin-banner-aendern', 'LinkedIn-Banner', 'LinkedIn-Hintergrundbilder im Profil sind 1584 × 396 Pixel groß (4:1).', 'Nimm ein breites Bild oder lösch die Höhe, damit die Form erhalten bleibt.'],
+  'resize-image-for-pinterest': ['bildgroesse-fuer-pinterest-pins-aendern', 'Pinterest-Pins', 'Pinterest empfiehlt Pins mit 1000 × 1500 Pixeln (2:3). Hohe Pins nehmen im Feed mehr Platz ein.', 'Nimm ein Bild im Hochformat 2:3 oder lösch die Höhe, damit die Form erhalten bleibt.'],
 };
 function site(t, [, , w, h]) {
   const [slug, name, why, tip] = sites[t.slug];

@@ -250,6 +250,11 @@ const sizeWhy = {
   'compress-image-to-1mb': 'Sok weboldalon és e-mail-szolgáltatásnál képenként nagyjából 1 MB a mellékletek felső határa.',
   'compress-jpeg-to-100kb': 'A telefonnal készült JPEG-ek általában 2–5 MB méretűek, pedig sok űrlapon a felső határ 100 KB.',
   'compress-jpeg-to-200kb': 'A telefonnal készült JPEG-ek általában 2–5 MB méretűek, pedig sok űrlapon a felső határ 200 KB.',
+  'compress-image-to-10kb': 'Egyes hivatali portálok, vizsgaoldalak és vízumkérelmek csak 10 KB alatti aláírást és útlevélfotót fogadnak el.',
+  'compress-image-to-30kb': 'A vizsgajelentkezések és az álláspályázati űrlapok gyakran 30 KB-os korlátot szabnak a fotókra és aláírásokra.',
+  'compress-image-to-2mb': 'Sok weboldal, piactér és e-mail-szolgáltatás 2 MB-ban korlátozza a feltölthető képeket.',
+  'compress-jpeg-to-50kb': 'A telefonos JPEG-ek általában 2–5 MB-osak, jóval nagyobbak annál az 50 KB-nál, amit sok űrlap enged.',
+  'compress-jpeg-to-500kb': 'A telefonos JPEG-ek általában 2–5 MB-osak, jóval nagyobbak annál az 500 KB-nál, amit sok weboldal és fórum enged.',
 };
 function size(t, [, kb, jpeg]) {
   const L = kb >= 1000 ? `${kb / 1000} MB` : `${kb} KB`;
@@ -278,6 +283,10 @@ const sites = {
   'resize-image-for-youtube-thumbnail': ['kep-atmeretezes-youtube-belyegkephez', 'YouTube-bélyegképhez', 'A YouTube 1280 × 720 pixeles (16:9 arányú), 2 MB alatti bélyegképeket javasol.', 'Indulj egy széles, 16:9 arányú képből, hogy ne torzuljon.'],
   'resize-image-for-facebook-cover': ['kep-atmeretezes-facebook-boritokephez', 'Facebook-borítóképhez', 'A Facebook-borítóképek számítógépen 851 × 315 pixeles méretben jelennek meg.', 'Válassz egy széles képet, vagy töröld a magasságot, hogy megmaradjon az aránya.'],
   'resize-image-for-twitter-header': ['kep-atmeretezes-x-twitter-fejleckephez', 'X-fejlécképhez (Twitter)', 'Az X (Twitter) fejlécképei 1500 × 500 pixelesek.', 'Használj széles, 3:1 arányú képet, vagy töröld a magasságot, hogy megmaradjon az aránya.'],
+  'resize-image-for-instagram-story': ['kep-atmeretezes-instagram-sztorihoz', 'Instagram-sztorihoz', 'Az Instagram-sztorik és a Reels-borítók 1080 × 1920 pixelesek (9:16).', 'Indulj egy álló, 9:16 arányú fotóból, vagy töröld a magasságot, hogy megmaradjanak az arányai.'],
+  'resize-image-for-youtube-banner': ['kep-atmeretezes-youtube-bannerhez', 'YouTube-bannerhez', 'A YouTube 2560 × 1440 pixeles csatornabannert javasol. A szöveg és a logó a középső 1546 × 423-as sávba kerüljön, hogy telefonon is látszódjon.', 'Használj széles, 16:9 arányú képet, hogy ne torzuljon.'],
+  'resize-image-for-linkedin-banner': ['kep-atmeretezes-linkedin-bannerhez', 'LinkedIn-bannerhez', 'A LinkedIn-profil háttérképe 1584 × 396 pixeles (4:1).', 'Használj széles képet, vagy töröld a magasságot, hogy megmaradjanak az arányai.'],
+  'resize-image-for-pinterest': ['kep-atmeretezes-pinteresthez', 'Pinteresthez', 'A Pinterest 1000 × 1500 pixeles (2:3 arányú) pineket javasol. A magas pinek több helyet kapnak a hírfolyamban.', 'Indulj egy álló, 2:3 arányú képből, vagy töröld a magasságot, hogy megmaradjanak az arányai.'],
 };
 function site(t, [, , w, h]) {
   const [slug, forX, why, tip] = sites[t.slug];

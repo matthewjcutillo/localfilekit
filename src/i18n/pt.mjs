@@ -245,6 +245,11 @@ const sizeWhy = {
   'compress-image-to-1mb': 'Muitos sites e serviços de e-mail limitam os anexos a cerca de 1 MB por imagem.',
   'compress-jpeg-to-100kb': 'JPEGs de celular costumam ter de 2 a 5 MB, muito acima dos 100 KB que muitos formulários aceitam.',
   'compress-jpeg-to-200kb': 'JPEGs de celular costumam ter de 2 a 5 MB, muito acima dos 200 KB que muitos formulários aceitam.',
+  'compress-image-to-10kb': 'Alguns portais do governo, concursos e pedidos de visto só aceitam assinaturas e fotos de passaporte com menos de 10 KB.',
+  'compress-image-to-30kb': 'Inscrições em provas e formulários de emprego costumam limitar fotos e assinaturas a 30 KB.',
+  'compress-image-to-2mb': 'Muitos sites, marketplaces e serviços de e-mail limitam o envio de imagens a 2 MB.',
+  'compress-jpeg-to-50kb': 'Fotos JPEG do celular costumam ter de 2 a 5 MB, bem acima dos 50 KB que muitos formulários permitem.',
+  'compress-jpeg-to-500kb': 'Fotos JPEG do celular costumam ter de 2 a 5 MB, bem acima dos 500 KB que muitos sites e fóruns permitem.',
 };
 function size(t, [, kb, jpeg]) {
   const L = kb >= 1000 ? `${kb / 1000} MB` : `${kb} KB`;
@@ -272,6 +277,10 @@ const sites = {
   'resize-image-for-youtube-thumbnail': ['redimensionar-imagem-para-miniatura-do-youtube', 'uma miniatura do YouTube', 'O YouTube recomenda miniaturas de 1280 × 720 pixels (16:9) com menos de 2 MB.', 'Comece com uma imagem panorâmica 16:9 para que ela não fique esticada.'],
   'resize-image-for-facebook-cover': ['redimensionar-imagem-para-capa-do-facebook', 'uma foto de capa do Facebook', 'As fotos de capa do Facebook aparecem com 851 × 315 pixels no computador.', 'Escolha uma imagem larga ou apague a altura para manter a proporção.'],
   'resize-image-for-twitter-header': ['redimensionar-imagem-para-cabecalho-do-x-twitter', 'um cabeçalho do X (Twitter)', 'As imagens de cabeçalho do X (Twitter) têm 1500 × 500 pixels.', 'Use uma imagem larga 3:1 ou apague a altura para manter a proporção.'],
+  'resize-image-for-instagram-story': ['redimensionar-imagem-para-story-do-instagram', 'um story do Instagram', 'Os stories do Instagram e as capas de Reels têm 1080 × 1920 pixels (9:16).', 'Comece com uma foto vertical 9:16 ou apague a altura para manter a proporção.'],
+  'resize-image-for-youtube-banner': ['redimensionar-imagem-para-banner-do-youtube', 'um banner do YouTube', 'O YouTube recomenda banners de canal de 2560 × 1440 pixels. Deixe textos e logos na área central de 1546 × 423 para que apareçam no celular.', 'Use uma imagem panorâmica 16:9 para que ela não fique esticada.'],
+  'resize-image-for-linkedin-banner': ['redimensionar-imagem-para-banner-do-linkedin', 'um banner do LinkedIn', 'A foto de capa do perfil do LinkedIn tem 1584 × 396 pixels (4:1).', 'Use uma imagem larga ou apague a altura para manter a proporção.'],
+  'resize-image-for-pinterest': ['redimensionar-imagem-para-pinterest', 'um pin do Pinterest', 'O Pinterest recomenda pins de 1000 × 1500 pixels (2:3). Pins altos ocupam mais espaço no feed.', 'Comece com uma imagem vertical 2:3 ou apague a altura para manter a proporção.'],
 };
 function site(t, [, , w, h]) {
   const [slug, name, why, tip] = sites[t.slug];

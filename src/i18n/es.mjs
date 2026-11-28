@@ -245,6 +245,11 @@ const sizeWhy = {
   'compress-image-to-1mb': 'Muchos sitios y servicios de correo limitan cada imagen a 1 MB.',
   'compress-jpeg-to-100kb': 'Los JPEG del celular suelen pesar de 2 a 5 MB, muy por encima de los 100 KB que piden muchos formularios.',
   'compress-jpeg-to-200kb': 'Los JPEG del celular suelen pesar de 2 a 5 MB, muy por encima de los 200 KB que piden muchos formularios.',
+  'compress-image-to-10kb': 'Algunos portales oficiales, exámenes y solicitudes de visado solo aceptan firmas y fotos de pasaporte de menos de 10 KB.',
+  'compress-image-to-30kb': 'Las inscripciones a exámenes y las solicitudes de empleo suelen fijar un límite de 30 KB para fotos y firmas.',
+  'compress-image-to-2mb': 'Muchas webs, tiendas en línea y servicios de correo limitan las imágenes a 2 MB.',
+  'compress-jpeg-to-50kb': 'Los JPEG del móvil suelen pesar de 2 a 5 MB, muy por encima de los 50 KB que permiten muchos formularios.',
+  'compress-jpeg-to-500kb': 'Los JPEG del móvil suelen pesar de 2 a 5 MB, muy por encima de los 500 KB que permiten muchas webs y foros.',
 };
 function size(t, [, kb, jpeg]) {
   const L = kb >= 1000 ? `${kb / 1000} MB` : `${kb} KB`;
@@ -272,6 +277,10 @@ const sites = {
   'resize-image-for-youtube-thumbnail': ['redimensionar-imagen-para-miniatura-de-youtube', 'una miniatura de YouTube', 'YouTube recomienda miniaturas de 1280 × 720 píxeles (16:9) y de menos de 2 MB.', 'Parte de una imagen panorámica 16:9 para que no se estire.'],
   'resize-image-for-facebook-cover': ['redimensionar-imagen-para-portada-de-facebook', 'una portada de Facebook', 'Las fotos de portada de Facebook se ven a 851 × 315 píxeles en computadora.', 'Elige una imagen ancha o borra el alto para mantener su forma.'],
   'resize-image-for-twitter-header': ['redimensionar-imagen-para-encabezado-de-x-twitter', 'un encabezado de X (Twitter)', 'Las imágenes de encabezado de X (Twitter) miden 1500 × 500 píxeles.', 'Usa una imagen ancha 3:1 o borra el alto para mantener su forma.'],
+  'resize-image-for-instagram-story': ['redimensionar-imagen-para-historia-de-instagram', 'una historia de Instagram', 'Las historias de Instagram y las portadas de Reels miden 1080 × 1920 píxeles (9:16).', 'Parte de una foto vertical 9:16 o borra el alto para mantener su forma.'],
+  'resize-image-for-youtube-banner': ['redimensionar-imagen-para-banner-de-youtube', 'un banner de YouTube', 'YouTube recomienda banners de canal de 2560 × 1440 píxeles. Deja el texto y el logo en la zona central de 1546 × 423 para que se vean en el móvil.', 'Usa una imagen panorámica 16:9 para que no se estire.'],
+  'resize-image-for-linkedin-banner': ['redimensionar-imagen-para-banner-de-linkedin', 'un banner de LinkedIn', 'Las fotos de fondo del perfil de LinkedIn miden 1584 × 396 píxeles (4:1).', 'Usa una imagen ancha o borra el alto para mantener su forma.'],
+  'resize-image-for-pinterest': ['redimensionar-imagen-para-pinterest', 'un pin de Pinterest', 'Pinterest recomienda pines de 1000 × 1500 píxeles (2:3). Los pines altos ocupan más espacio en el feed.', 'Parte de una imagen vertical 2:3 o borra el alto para mantener su forma.'],
 };
 function site(t, [, , w, h]) {
   const [slug, name, why, tip] = sites[t.slug];
