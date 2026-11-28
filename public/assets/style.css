@@ -71,6 +71,9 @@ details p{margin:8px 0 0;color:var(--muted)}
 .ad:empty{display:none}
 .prose{max-width:720px}
 .prose p,.prose li{color:var(--text)}
+.prose table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+.prose th,.prose td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line, #e3e8ef);vertical-align:top}
+.prose th{font-weight:600}
 footer.site{border-top:1px solid var(--line);background:var(--card);padding:24px 0;font-size:14px;color:var(--muted)}
 footer.site nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 footer.site a{color:var(--muted)}
