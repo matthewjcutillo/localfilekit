@@ -100,7 +100,7 @@ ${body}
 ${findUs(L)}
 ${badges()}
 <div>© ${YEAR} ${esc(NAME)}. ${L.footer}</div>
-<div class="madeby">Made by <a href="https://www.mattcutillo.com/" rel="noopener">Matthew Cutillo</a></div>
+<div class="madeby">Made by <a href="https://www.mattcutillo.com/" rel="noopener">Matthew Cutillo</a>, live musician · <a href="https://www.youtube.com/@matthewcutillo/streams" rel="noopener">Watch the live streams</a> · <a href="https://blueprint.mattcutillo.com/" rel="noopener">Double Platinum Blueprint for performers</a></div>
 </div></footer>
 ${t9n}<script type="module" src="/assets/js/main.js"></script>
 </body>
