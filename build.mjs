@@ -96,7 +96,7 @@ ${schema.map(ld).join('\n')}
 ${body}
 </div></main>
 <footer class="site"><div class="wrap">
-<nav aria-label="Site"><a href="/about/">${L.footNav.about}</a><a href="/privacy/">${L.footNav.privacy}</a><a href="/terms/">${L.footNav.terms}</a><a href="/contact/">${L.footNav.contact}</a></nav>
+<nav aria-label="Site"><a href="/guides/">${L.footNav.guides || 'Guides'}</a><a href="/about/">${L.footNav.about}</a><a href="/privacy/">${L.footNav.privacy}</a><a href="/terms/">${L.footNav.terms}</a><a href="/contact/">${L.footNav.contact}</a></nav>
 ${findUs(L)}
 ${badges()}
 <div>© ${YEAR} ${esc(NAME)}. ${L.footer}</div>
@@ -205,6 +205,43 @@ const contactLine = cfg.contactEmail
   : '<p>Contact email coming soon.</p>';
 
 const pages = {
+  guides: ['Guides', `Guides – ${NAME}`, `Practical how-to guides for compressing, converting and combining files for free with ${NAME}.`, `
+<h1>Guides</h1>
+<p class="lead">Short, practical answers to everyday file jobs, each with a free tool that runs in your browser.</p>
+<ul><li><a href="/guides/compress-photo-under-100kb-for-online-form/">How to Compress a Photo Under 100 KB for an Online Form</a></li><li><a href="/guides/convert-iphone-video-to-mp4-or-mp3/">How to Convert an iPhone Video (MOV) to MP4 or MP3</a></li><li><a href="/guides/turn-phone-photos-into-one-pdf/">How to Turn Phone Photos Into One PDF</a></li></ul>`],
+  'guides/compress-photo-under-100kb-for-online-form': ['Compress a photo under 100 KB', `How to Compress a Photo Under 100 KB for an Online Form – ${NAME}`, `Shrink a phone photo or scan below 100 KB (or 50 KB, 20 KB) for job, exam and ID forms, free and without uploading it anywhere.`, `
+<h1>How to compress a photo under 100 KB for an online form</h1>
+<p class="lead">Open <a href="/compress-image-to-100kb/">Compress Image to 100 KB</a>, drop in your photo, and download the copy. It comes out at 100 KB or a little under, with the best quality that fits.</p>
+<h2>Why forms reject your photo</h2>
+<p>A phone photo is usually 2 to 5 MB, and a scan can be bigger. Job portals, exam registrations, visa and ID applications often cap uploads at 100 KB, 50 KB or even 20 KB, so the file has to shrink by 95% or more.</p>
+<h2>Step by step</h2>
+<ol><li>Check the limit the form states, for example "max 50 KB".</li><li>Open the matching tool: <a href="/compress-image-to-100kb/">100 KB</a>, <a href="/compress-image-to-50kb/">50 KB</a>, <a href="/compress-image-to-40kb/">40 KB</a>, <a href="/compress-image-to-30kb/">30 KB</a>, <a href="/compress-image-to-20kb/">20 KB</a> or <a href="/compress-image-to-10kb/">10 KB</a>.</li><li>Add your photo. The tool tries quality settings for you and keeps the sharpest version under the limit.</li><li>Download it and upload it to the form.</li></ol>
+<h2>If the form also wants exact pixels</h2>
+<p>Some forms ask for a size such as 600 × 600 pixels as well as a file limit. Use <a href="/resize-image/">Resize Image</a> first, then compress the resized copy.</p>
+<h2>Is it private?</h2>
+<p>Yes. The photo is processed in your browser on your own device. It is never uploaded to a server.</p>`],
+  'guides/convert-iphone-video-to-mp4-or-mp3': ['Convert iPhone video to MP4 or MP3', `How to Convert an iPhone Video (MOV) to MP4 or MP3 – ${NAME}`, `Turn iPhone MOV videos into MP4 files that play anywhere, or pull the audio out as MP3, free in your browser with no upload.`, `
+<h1>How to convert an iPhone video to MP4 or MP3</h1>
+<p class="lead">For a video that plays everywhere, use <a href="/mov-to-mp4/">MOV to MP4</a>. For just the sound, use <a href="/mov-to-mp3/">MOV to MP3</a>. Both run in your browser, so nothing is uploaded.</p>
+<h2>Why iPhone videos cause trouble</h2>
+<p>iPhones save video as MOV, often with HEVC (H.265). Some Windows PCs, older TVs, video editors and websites won't open it. MP4 with H.264 plays on nearly every device and site.</p>
+<h2>Make an MP4</h2>
+<ol><li>Copy the video to your computer, or open this page on the phone.</li><li>Open <a href="/mov-to-mp4/">MOV to MP4</a> and add the file.</li><li>Keep the tab open while it converts. It takes about as long as the video plays.</li><li>Download the MP4.</li></ol>
+<h2>Keep only the audio</h2>
+<p>For a recorded song, a speech or a lesson, <a href="/mov-to-mp3/">MOV to MP3</a> saves the sound as an MP3. Choose 192 kbps for most uses, or 320 kbps for music.</p>
+<h2>File too big to send?</h2>
+<p><a href="/compress-video/">Compress Video</a> makes the MP4 smaller for email or messaging.</p>`],
+  'guides/turn-phone-photos-into-one-pdf': ['Turn phone photos into one PDF', `How to Turn Phone Photos Into One PDF – ${NAME}`, `Combine photos of receipts, forms or pages into a single PDF in the right order, free and private, with no app and no upload.`, `
+<h1>How to turn phone photos into one PDF</h1>
+<p class="lead">Open <a href="/jpg-to-pdf/">JPG to PDF</a>, add your photos in order, and download one PDF. It works on a phone or a computer, with nothing uploaded.</p>
+<h2>When this helps</h2>
+<p>Receipts for an expense report, a signed form you photographed page by page, homework, or ID documents a landlord or bank asks for as one file.</p>
+<h2>Step by step</h2>
+<ol><li>Take the photos straight on, in good light, with the page filling the frame.</li><li>Open <a href="/jpg-to-pdf/">JPG to PDF</a> (PNG works too with <a href="/png-to-pdf/">PNG to PDF</a>).</li><li>Add the photos and put them in page order.</li><li>Download the PDF.</li></ol>
+<h2>Add pages to a PDF you already have</h2>
+<p>Make a PDF of the new pages, then join both with <a href="/merge-pdf/">Merge PDF</a>. To fix a sideways page, use <a href="/rotate-pdf/">Rotate PDF</a>.</p>
+<h2>PDF too large to email?</h2>
+<p>Shrink the photos first with <a href="/compress-photo-for-email/">Compress Photos for Email</a>, then make the PDF.</p>`],
   about: ['About', `About ${NAME}`, `${NAME} offers free, private file tools that run in your browser.`, `
 <h1>About ${esc(NAME)}</h1>
 <p>${esc(NAME)} is a set of free tools for everyday file jobs: making photos smaller, converting image formats, pulling the audio out of a video, and merging or splitting PDFs.</p>
