@@ -253,6 +253,11 @@ const sizeWhy = {
   'compress-image-to-40kb': 'Prüfungs-, Bewerbungs- und Stipendienportale verlangen oft Fotos und Unterschriften unter 40 KB.',
   'compress-image-to-150kb': 'Viele Anmeldeformulare, Schulportale und Profile begrenzen Bilder auf 150 KB.',
   'compress-image-to-300kb': 'Online-Bewerbungen, Marktplätze und Foren erlauben oft nur 300 KB pro Foto.',
+  'compress-jpeg-to-20kb': 'Handy-JPEGs sind meist 2–5 MB groß, weit über den 20 KB, die manche Prüfungs- und Behördenformulare erlauben.',
+  'compress-jpeg-to-30kb': 'Handy-JPEGs sind meist 2–5 MB groß, weit über den 30 KB, die viele Prüfungsanmeldungen erlauben.',
+  'compress-jpeg-to-1mb': 'Handy-JPEGs sind oft 2–5 MB groß, mehr als die 1 MB, die viele Websites und Mailformulare erlauben.',
+  'compress-image-to-5mb': 'Viele Websites und Marktplätze begrenzen Uploads auf 5 MB, Handyfotos und Scans sind oft viel größer.',
+  'compress-image-to-15kb': 'Bei manchen Prüfungs- und Behördenformularen muss die Unterschrift unter 15 KB liegen.',
 };
 function size(t, [, kb, jpeg]) {
   const L = kb >= 1000 ? `${kb / 1000} MB` : `${kb} KB`;
@@ -292,6 +297,11 @@ const sites = {
   'resize-image-for-twitch-banner': ['bildgroesse-fuer-twitch-banner-aendern', 'Twitch-Banner', 'Twitch-Profilbanner sind 1200 × 480 Pixel groß.', 'Nimm ein breites Bild im Format 5:2 oder lösch die Höhe, damit die Form erhalten bleibt.'],
   'resize-image-for-etsy-banner': ['bildgroesse-fuer-etsy-shop-banner-aendern', 'Etsy-Shop-Banner', 'Das große Shop-Banner bei Etsy ist 3360 × 840 Pixel groß (4:1).', 'Nimm ein breites Bild oder lösch die Höhe, damit die Form erhalten bleibt.'],
   'resize-image-for-zoom-background': ['bildgroesse-fuer-zoom-hintergruende-aendern', 'Zoom-Hintergründe', 'Virtuelle Hintergründe in Zoom funktionieren am besten im Format 16:9; 1920 × 1080 Pixel wirken auf den meisten Bildschirmen scharf.', 'Nimm am besten ein Bild im Breitbildformat 16:9, damit nichts verzerrt wird.'],
+  'resize-image-for-facebook-profile-picture': ['bildgroesse-fuer-facebook-profilbilder-aendern', 'Facebook-Profilbilder', 'Facebook verlangt Profilbilder mit mindestens 320 × 320 Pixeln und zeigt sie rund an.', 'Nimm ein quadratisches Foto mit dem Gesicht in der Mitte.'],
+  'resize-image-for-shopify-product-image': ['bildgroesse-fuer-shopify-produktbilder-aendern', 'Shopify-Produktbilder', 'Shopify empfiehlt quadratische Produktbilder mit 2048 × 2048 Pixeln, damit der Zoom scharf bleibt.', 'Nimm ein quadratisches Foto, damit nichts verzerrt wird.'],
+  'resize-image-for-bandcamp-album-art': ['bildgroesse-fuer-bandcamp-cover-aendern', 'Bandcamp-Cover', 'Bandcamp verlangt quadratische Albumcover mit mindestens 1400 × 1400 Pixeln.', 'Nimm ein quadratisches Bild, damit nichts verzerrt wird.'],
+  'resize-image-for-album-cover': ['bildgroesse-fuer-albumcover-aendern', 'Albumcover', 'Die meisten Musikvertriebe verlangen quadratische Cover mit 3000 × 3000 Pixeln.', 'Nimm ein quadratisches Bild, damit nichts verzerrt wird.'],
+  'resize-image-for-youtube-watermark': ['bildgroesse-fuer-youtube-wasserzeichen-aendern', 'YouTube-Wasserzeichen', 'YouTube empfiehlt für das Video-Wasserzeichen ein Bild mit 150 × 150 Pixeln.', 'Nimm ein einfaches quadratisches Logo, damit es auch klein lesbar ist.'],
 };
 function site(t, [, , w, h]) {
   const [slug, name, why, tip] = sites[t.slug];

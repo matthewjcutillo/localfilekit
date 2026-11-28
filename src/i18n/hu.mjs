@@ -258,6 +258,11 @@ const sizeWhy = {
   'compress-image-to-40kb': 'A vizsga-, álláspályázati és ösztöndíjportálok gyakran 40 KB alatti fotót és aláírást kérnek.',
   'compress-image-to-150kb': 'Sok regisztrációs űrlap, iskolai portál és profil legfeljebb 150 KB méretű képet enged.',
   'compress-image-to-300kb': 'Az online jelentkezések, piacterek és fórumok gyakran fotónként 300 KB-os korlátot szabnak.',
+  'compress-jpeg-to-20kb': 'A telefonos JPEG-fotók általában 2–5 MB-osak, jóval több, mint a 20 KB, amit egyes vizsga- és hivatali űrlapok engednek.',
+  'compress-jpeg-to-30kb': 'A telefonos JPEG-fotók általában 2–5 MB-osak, jóval több, mint a 30 KB, amit sok vizsgajelentkezés enged.',
+  'compress-jpeg-to-1mb': 'A telefonos JPEG-fotók gyakran 2–5 MB-osak, több, mint az 1 MB-os korlát sok weboldalon és e-mailes űrlapon.',
+  'compress-image-to-5mb': 'Sok weboldal és piactér 5 MB-ban korlátozza a feltöltést, a telefonos fotók és szkennelések pedig ennél jóval nagyobbak is lehetnek.',
+  'compress-image-to-15kb': 'Egyes vizsga- és hivatali űrlapokon az aláírás képe legfeljebb 15 KB lehet.',
 };
 function size(t, [, kb, jpeg]) {
   const L = kb >= 1000 ? `${kb / 1000} MB` : `${kb} KB`;
@@ -297,6 +302,11 @@ const sites = {
   'resize-image-for-twitch-banner': ['kep-atmeretezes-twitch-bannerhez', 'Twitch-bannerhez', 'A Twitch-profilbannerek 1200 × 480 pixelesek.', 'Használj széles, 5:2 arányú képet, vagy töröld a magasságot, hogy megmaradjon az aránya.'],
   'resize-image-for-etsy-banner': ['kep-atmeretezes-etsy-boltbannerhez', 'Etsy-boltbannerhez', 'Az Etsy nagy boltbannere 3360 × 840 pixeles (4:1).', 'Válassz egy széles képet, vagy töröld a magasságot, hogy megmaradjon az aránya.'],
   'resize-image-for-zoom-background': ['kep-atmeretezes-zoom-hatterhez', 'Zoom-háttérhez', 'A Zoom virtuális hátterei 16:9 arányban mutatnak a legjobban; az 1920 × 1080 pixel a legtöbb képernyőn éles.', 'Indulj egy széles, 16:9 arányú képből, hogy ne torzuljon.'],
+  'resize-image-for-facebook-profile-picture': ['kep-atmeretezes-facebook-profilkephez', 'Facebook-profilképhez', 'A Facebook legalább 320 × 320 pixeles profilképet kér, és kör alakban mutatja.', 'Indulj egy négyzetes fotóból, középen az arcoddal.'],
+  'resize-image-for-shopify-product-image': ['kep-atmeretezes-shopify-termekkephez', 'Shopify-termékképhez', 'A Shopify 2048 × 2048 pixeles, négyzetes termékképeket javasol, hogy a nagyítás éles legyen.', 'Indulj egy négyzetes fotóból, hogy ne torzuljon.'],
+  'resize-image-for-bandcamp-album-art': ['kep-atmeretezes-bandcamp-albumboritohoz', 'Bandcamp-albumborítóhoz', 'A Bandcamp legalább 1400 × 1400 pixeles, négyzetes albumborítót kér.', 'Indulj egy négyzetes képből, hogy ne torzuljon.'],
+  'resize-image-for-album-cover': ['kep-atmeretezes-albumboritohoz', 'albumborítóhoz', 'A legtöbb zenei terjesztő 3000 × 3000 pixeles, négyzetes borítót kér.', 'Indulj egy négyzetes képből, hogy ne torzuljon.'],
+  'resize-image-for-youtube-watermark': ['kep-atmeretezes-youtube-vizjelhez', 'YouTube-vízjelhez', 'A YouTube 150 × 150 pixeles képet javasol a videók vízjeléhez.', 'Használj egyszerű, négyzetes logót, hogy kis méretben is olvasható legyen.'],
 };
 function site(t, [, , w, h]) {
   const [slug, forX, why, tip] = sites[t.slug];

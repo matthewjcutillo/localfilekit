@@ -254,6 +254,11 @@ const sizeWhy = {
   'compress-image-to-40kb': 'Οι πύλες εξετάσεων, προσλήψεων και υποτροφιών ζητούν συχνά φωτογραφίες και υπογραφές κάτω από 40 KB.',
   'compress-image-to-150kb': 'Πολλές φόρμες εγγραφής, σχολικές πύλες και προφίλ περιορίζουν τις εικόνες στα 150 KB.',
   'compress-image-to-300kb': 'Οι ηλεκτρονικές αιτήσεις, τα marketplaces και τα φόρουμ συχνά βάζουν όριο 300 KB ανά φωτογραφία.',
+  'compress-jpeg-to-20kb': 'Οι φωτογραφίες JPEG του κινητού είναι συνήθως 2–5 MB, πολύ πάνω από τα 20 KB που δέχονται ορισμένες φόρμες εξετάσεων και δημοσίου.',
+  'compress-jpeg-to-30kb': 'Οι φωτογραφίες JPEG του κινητού είναι συνήθως 2–5 MB, πολύ πάνω από τα 30 KB που δέχονται πολλές εγγραφές σε εξετάσεις.',
+  'compress-jpeg-to-1mb': 'Οι φωτογραφίες JPEG του κινητού είναι συχνά 2–5 MB, πάνω από το όριο του 1 MB σε πολλούς ιστότοπους και φόρμες email.',
+  'compress-image-to-5mb': 'Πολλοί ιστότοποι και marketplaces περιορίζουν τα ανεβάσματα στα 5 MB, ενώ οι φωτογραφίες κινητού και οι σαρώσεις μπορεί να είναι πολύ μεγαλύτερες.',
+  'compress-image-to-15kb': 'Σε ορισμένες φόρμες εξετάσεων και δημοσίου, η υπογραφή πρέπει να είναι κάτω από 15 KB.',
 };
 function size(t, [, kb, jpeg]) {
   const L = kb >= 1000 ? `${kb / 1000} MB` : `${kb} KB`;
@@ -293,6 +298,11 @@ const sites = {
   'resize-image-for-twitch-banner': ['resize-image-for-twitch-banner', 'banner Twitch', 'Τα banner προφίλ στο Twitch είναι 1200 × 480 pixel.', 'Χρησιμοποιήστε μια φαρδιά εικόνα 5:2 ή αδειάστε το ύψος για να κρατήσει το σχήμα της.'],
   'resize-image-for-etsy-banner': ['resize-image-for-etsy-banner', 'banner καταστήματος Etsy', 'Το μεγάλο banner καταστήματος στο Etsy είναι 3360 × 840 pixel (4:1).', 'Διαλέξτε μια φαρδιά εικόνα ή αδειάστε το ύψος για να κρατήσει το σχήμα της.'],
   'resize-image-for-zoom-background': ['resize-image-for-zoom-background', 'εικονικό φόντο Zoom', 'Τα εικονικά φόντα στο Zoom δουλεύουν καλύτερα σε 16:9· τα 1920 × 1080 pixel φαίνονται καθαρά στις περισσότερες οθόνες.', 'Ξεκινήστε από μια ευρεία εικόνα 16:9 για να μην παραμορφωθεί.'],
+  'resize-image-for-facebook-profile-picture': ['resize-image-for-facebook-profile-picture', 'φωτογραφία προφίλ Facebook', 'Το Facebook ζητά φωτογραφίες προφίλ τουλάχιστον 320 × 320 pixel και τις δείχνει σε κύκλο.', 'Ξεκινήστε από μια τετράγωνη φωτογραφία με το πρόσωπο στο κέντρο.'],
+  'resize-image-for-shopify-product-image': ['resize-image-for-shopify-product-image', 'εικόνα προϊόντος Shopify', 'Το Shopify προτείνει τετράγωνες εικόνες προϊόντων 2048 × 2048 pixel για καθαρό ζουμ.', 'Ξεκινήστε από μια τετράγωνη φωτογραφία για να μην παραμορφωθεί.'],
+  'resize-image-for-bandcamp-album-art': ['resize-image-for-bandcamp-album-art', 'εξώφυλλο άλμπουμ Bandcamp', 'Το Bandcamp ζητά τετράγωνο εξώφυλλο άλμπουμ τουλάχιστον 1400 × 1400 pixel.', 'Ξεκινήστε από μια τετράγωνη εικόνα για να μην παραμορφωθεί.'],
+  'resize-image-for-album-cover': ['resize-image-for-album-cover', 'εξώφυλλο άλμπουμ', 'Οι περισσότεροι διανομείς μουσικής ζητούν τετράγωνα εξώφυλλα 3000 × 3000 pixel.', 'Ξεκινήστε από μια τετράγωνη εικόνα για να μην παραμορφωθεί.'],
+  'resize-image-for-youtube-watermark': ['resize-image-for-youtube-watermark', 'υδατογράφημα YouTube', 'Το YouTube προτείνει εικόνα 150 × 150 pixel για το υδατογράφημα των βίντεο.', 'Χρησιμοποιήστε ένα απλό τετράγωνο λογότυπο για να διαβάζεται σε μικρό μέγεθος.'],
 };
 function site(t, [, , w, h]) {
   const [slug, name, why, tip] = sites[t.slug];

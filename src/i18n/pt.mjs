@@ -253,6 +253,11 @@ const sizeWhy = {
   'compress-image-to-40kb': 'Portais de concursos, vestibulares e bolsas costumam pedir fotos e assinaturas com menos de 40 KB.',
   'compress-image-to-150kb': 'Muitos formulários de cadastro, portais escolares e perfis limitam as imagens a 150 KB.',
   'compress-image-to-300kb': 'Inscrições online, marketplaces e fóruns costumam limitar cada foto a 300 KB.',
+  'compress-jpeg-to-20kb': 'Fotos JPEG do celular costumam ter de 2 a 5 MB, muito acima dos 20 KB que alguns formulários de concursos e órgãos públicos aceitam.',
+  'compress-jpeg-to-30kb': 'Fotos JPEG do celular costumam ter de 2 a 5 MB, muito acima dos 30 KB que muitas inscrições de concursos aceitam.',
+  'compress-jpeg-to-1mb': 'Fotos JPEG do celular costumam ter de 2 a 5 MB, acima do limite de 1 MB de muitos sites e formulários de e-mail.',
+  'compress-image-to-5mb': 'Muitos sites e marketplaces limitam os envios a 5 MB, e fotos de celular e digitalizações podem ser bem maiores.',
+  'compress-image-to-15kb': 'Em alguns formulários de concursos e órgãos públicos, a assinatura precisa ter menos de 15 KB.',
 };
 function size(t, [, kb, jpeg]) {
   const L = kb >= 1000 ? `${kb / 1000} MB` : `${kb} KB`;
@@ -291,6 +296,11 @@ const sites = {
   'resize-image-for-twitch-banner': ['redimensionar-imagem-para-banner-da-twitch', 'um banner da Twitch', 'Os banners de perfil da Twitch têm 1200 × 480 pixels.', 'Use uma imagem larga 5:2 ou apague a altura para manter a proporção.'],
   'resize-image-for-etsy-banner': ['redimensionar-imagem-para-banner-da-etsy', 'um banner de loja da Etsy', 'O banner grande de uma loja da Etsy tem 3360 × 840 pixels (4:1).', 'Use uma imagem larga ou apague a altura para manter a proporção.'],
   'resize-image-for-zoom-background': ['redimensionar-imagem-para-fundo-do-zoom', 'um fundo virtual do Zoom', 'Os fundos virtuais do Zoom funcionam melhor em 16:9; 1920 × 1080 pixels fica nítido na maioria das telas.', 'Use uma imagem panorâmica 16:9 para que ela não fique esticada.'],
+  'resize-image-for-facebook-profile-picture': ['redimensionar-imagem-para-foto-de-perfil-do-facebook', 'uma foto de perfil do Facebook', 'O Facebook pede fotos de perfil de pelo menos 320 × 320 pixels e as mostra em círculo.', 'Comece com uma foto quadrada com o rosto no centro.'],
+  'resize-image-for-shopify-product-image': ['redimensionar-imagem-para-produto-da-shopify', 'uma imagem de produto da Shopify', 'A Shopify recomenda imagens de produto quadradas de 2048 × 2048 pixels para o zoom ficar nítido.', 'Comece com uma foto quadrada para que nada fique esticado.'],
+  'resize-image-for-bandcamp-album-art': ['redimensionar-imagem-para-capa-do-bandcamp', 'uma capa do Bandcamp', 'O Bandcamp pede capas de álbum quadradas de pelo menos 1400 × 1400 pixels.', 'Comece com uma imagem quadrada para que nada fique esticado.'],
+  'resize-image-for-album-cover': ['redimensionar-imagem-para-capa-de-album', 'uma capa de álbum', 'A maioria das distribuidoras de música pede capas quadradas de 3000 × 3000 pixels.', 'Comece com uma imagem quadrada para que nada fique esticado.'],
+  'resize-image-for-youtube-watermark': ['redimensionar-imagem-para-marca-d-agua-do-youtube', 'uma marca d’água do YouTube', 'O YouTube recomenda uma imagem de 150 × 150 pixels para a marca d’água dos vídeos.', 'Use um logo quadrado e simples para que fique legível em tamanho pequeno.'],
 };
 function site(t, [, , w, h]) {
   const [slug, name, why, tip] = sites[t.slug];
