@@ -22,3 +22,8 @@ consent message (Privacy & messaging) for EU/UK visitors.
 - src/tools.mjs: page content (titles, descriptions, steps, FAQ) for every tool
 - src/assets/js: tool code (image.js, audio.js, video.js, pdf.js)
 - vendor/: pdf-lib, pdf.js, ffmpeg.wasm, lamejs, JSZip (see vendor/VERSIONS.txt)
+
+## Live site and maker
+- Live: https://www.getlocalfilekit.com (free, private file tools in 8 languages)
+- Made by Matthew Cutillo, a Long Island musician and author: https://www.mattcutillo.com
+- Also by Matthew: the Double Platinum Blueprint for performers who want paid gigs, https://blueprint.mattcutillo.com, and his YouTube channel, https://www.youtube.com/@matthewcutillo
