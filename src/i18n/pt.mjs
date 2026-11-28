@@ -250,6 +250,9 @@ const sizeWhy = {
   'compress-image-to-2mb': 'Muitos sites, marketplaces e serviços de e-mail limitam o envio de imagens a 2 MB.',
   'compress-jpeg-to-50kb': 'Fotos JPEG do celular costumam ter de 2 a 5 MB, bem acima dos 50 KB que muitos formulários permitem.',
   'compress-jpeg-to-500kb': 'Fotos JPEG do celular costumam ter de 2 a 5 MB, bem acima dos 500 KB que muitos sites e fóruns permitem.',
+  'compress-image-to-40kb': 'Portais de concursos, vestibulares e bolsas costumam pedir fotos e assinaturas com menos de 40 KB.',
+  'compress-image-to-150kb': 'Muitos formulários de cadastro, portais escolares e perfis limitam as imagens a 150 KB.',
+  'compress-image-to-300kb': 'Inscrições online, marketplaces e fóruns costumam limitar cada foto a 300 KB.',
 };
 function size(t, [, kb, jpeg]) {
   const L = kb >= 1000 ? `${kb / 1000} MB` : `${kb} KB`;
@@ -281,6 +284,13 @@ const sites = {
   'resize-image-for-youtube-banner': ['redimensionar-imagem-para-banner-do-youtube', 'um banner do YouTube', 'O YouTube recomenda banners de canal de 2560 × 1440 pixels. Deixe textos e logos na área central de 1546 × 423 para que apareçam no celular.', 'Use uma imagem panorâmica 16:9 para que ela não fique esticada.'],
   'resize-image-for-linkedin-banner': ['redimensionar-imagem-para-banner-do-linkedin', 'um banner do LinkedIn', 'A foto de capa do perfil do LinkedIn tem 1584 × 396 pixels (4:1).', 'Use uma imagem larga ou apague a altura para manter a proporção.'],
   'resize-image-for-pinterest': ['redimensionar-imagem-para-pinterest', 'um pin do Pinterest', 'O Pinterest recomenda pins de 1000 × 1500 pixels (2:3). Pins altos ocupam mais espaço no feed.', 'Comece com uma imagem vertical 2:3 ou apague a altura para manter a proporção.'],
+  'resize-image-for-instagram-profile-picture': ['redimensionar-imagem-para-foto-de-perfil-do-instagram', 'uma foto de perfil do Instagram', 'O Instagram mostra as fotos de perfil com 320 × 320 pixels e as corta em círculo.', 'Comece com uma foto quadrada com o rosto no centro.'],
+  'resize-image-for-youtube-profile-picture': ['redimensionar-imagem-para-foto-de-perfil-do-youtube', 'uma foto de perfil do YouTube', 'O YouTube recomenda uma foto de perfil de 800 × 800 pixels. Ela aparece em círculo com 98 × 98.', 'Comece com uma foto quadrada para que nada fique esticado.'],
+  'resize-image-for-facebook-post': ['redimensionar-imagem-para-post-do-facebook', 'um post do Facebook', 'Imagens de posts e links no Facebook ficam mais nítidas com 1200 × 630 pixels (cerca de 1,91:1).', 'Use uma imagem larga ou apague a altura para manter a proporção.'],
+  'resize-image-for-linkedin-post': ['redimensionar-imagem-para-post-do-linkedin', 'um post do LinkedIn', 'O LinkedIn recomenda 1200 × 627 pixels para imagens compartilhadas em posts.', 'Use uma imagem larga ou apague a altura para manter a proporção.'],
+  'resize-image-for-twitch-banner': ['redimensionar-imagem-para-banner-da-twitch', 'um banner da Twitch', 'Os banners de perfil da Twitch têm 1200 × 480 pixels.', 'Use uma imagem larga 5:2 ou apague a altura para manter a proporção.'],
+  'resize-image-for-etsy-banner': ['redimensionar-imagem-para-banner-da-etsy', 'um banner de loja da Etsy', 'O banner grande de uma loja da Etsy tem 3360 × 840 pixels (4:1).', 'Use uma imagem larga ou apague a altura para manter a proporção.'],
+  'resize-image-for-zoom-background': ['redimensionar-imagem-para-fundo-do-zoom', 'um fundo virtual do Zoom', 'Os fundos virtuais do Zoom funcionam melhor em 16:9; 1920 × 1080 pixels fica nítido na maioria das telas.', 'Use uma imagem panorâmica 16:9 para que ela não fique esticada.'],
 };
 function site(t, [, , w, h]) {
   const [slug, name, why, tip] = sites[t.slug];

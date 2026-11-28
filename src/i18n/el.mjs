@@ -251,6 +251,9 @@ const sizeWhy = {
   'compress-image-to-2mb': 'Πολλοί ιστότοποι, πλατφόρμες αγορών και υπηρεσίες email περιορίζουν τις εικόνες στα 2 MB.',
   'compress-jpeg-to-50kb': 'Τα JPEG από το κινητό είναι συνήθως 2–5 MB, πολύ πάνω από τα 50 KB που επιτρέπουν πολλές φόρμες.',
   'compress-jpeg-to-500kb': 'Τα JPEG από το κινητό είναι συνήθως 2–5 MB, πολύ πάνω από τα 500 KB που επιτρέπουν πολλοί ιστότοποι και φόρουμ.',
+  'compress-image-to-40kb': 'Οι πύλες εξετάσεων, προσλήψεων και υποτροφιών ζητούν συχνά φωτογραφίες και υπογραφές κάτω από 40 KB.',
+  'compress-image-to-150kb': 'Πολλές φόρμες εγγραφής, σχολικές πύλες και προφίλ περιορίζουν τις εικόνες στα 150 KB.',
+  'compress-image-to-300kb': 'Οι ηλεκτρονικές αιτήσεις, τα marketplaces και τα φόρουμ συχνά βάζουν όριο 300 KB ανά φωτογραφία.',
 };
 function size(t, [, kb, jpeg]) {
   const L = kb >= 1000 ? `${kb / 1000} MB` : `${kb} KB`;
@@ -283,6 +286,13 @@ const sites = {
   'resize-image-for-youtube-banner': ['resize-image-for-youtube-banner', 'banner YouTube', 'Το YouTube προτείνει banner καναλιού 2560 × 1440 pixel. Κρατήστε κείμενο και λογότυπο στην κεντρική περιοχή 1546 × 423 για να φαίνονται στο κινητό.', 'Χρησιμοποιήστε μια ευρεία εικόνα 16:9 για να μην παραμορφωθεί.'],
   'resize-image-for-linkedin-banner': ['resize-image-for-linkedin-banner', 'banner LinkedIn', 'Η φωτογραφία φόντου στο προφίλ του LinkedIn είναι 1584 × 396 pixel (4:1).', 'Χρησιμοποιήστε μια φαρδιά εικόνα ή σβήστε το ύψος για να κρατήσει το σχήμα της.'],
   'resize-image-for-pinterest': ['resize-image-for-pinterest', 'pin Pinterest', 'Το Pinterest προτείνει pin 1000 × 1500 pixel (2:3). Τα ψηλά pin πιάνουν περισσότερο χώρο στη ροή.', 'Ξεκινήστε από μια κάθετη εικόνα 2:3 ή σβήστε το ύψος για να κρατήσει το σχήμα της.'],
+  'resize-image-for-instagram-profile-picture': ['resize-image-for-instagram-profile-picture', 'φωτογραφία προφίλ Instagram', 'Το Instagram δείχνει τις φωτογραφίες προφίλ σε 320 × 320 pixel και τις κόβει σε κύκλο.', 'Ξεκινήστε από μια τετράγωνη φωτογραφία με το πρόσωπο στο κέντρο.'],
+  'resize-image-for-youtube-profile-picture': ['resize-image-for-youtube-profile-picture', 'φωτογραφία προφίλ YouTube', 'Το YouTube προτείνει φωτογραφία προφίλ 800 × 800 pixel. Εμφανίζεται ως κύκλος 98 × 98.', 'Ξεκινήστε από μια τετράγωνη φωτογραφία για να μην παραμορφωθεί.'],
+  'resize-image-for-facebook-post': ['resize-image-for-facebook-post', 'ανάρτηση Facebook', 'Οι εικόνες σε αναρτήσεις και συνδέσμους του Facebook φαίνονται πιο καθαρές σε 1200 × 630 pixel (περίπου 1,91:1).', 'Διαλέξτε μια φαρδιά εικόνα ή αδειάστε το ύψος για να κρατήσει το σχήμα της.'],
+  'resize-image-for-linkedin-post': ['resize-image-for-linkedin-post', 'ανάρτηση LinkedIn', 'Το LinkedIn προτείνει 1200 × 627 pixel για εικόνες σε αναρτήσεις.', 'Διαλέξτε μια φαρδιά εικόνα ή αδειάστε το ύψος για να κρατήσει το σχήμα της.'],
+  'resize-image-for-twitch-banner': ['resize-image-for-twitch-banner', 'banner Twitch', 'Τα banner προφίλ στο Twitch είναι 1200 × 480 pixel.', 'Χρησιμοποιήστε μια φαρδιά εικόνα 5:2 ή αδειάστε το ύψος για να κρατήσει το σχήμα της.'],
+  'resize-image-for-etsy-banner': ['resize-image-for-etsy-banner', 'banner καταστήματος Etsy', 'Το μεγάλο banner καταστήματος στο Etsy είναι 3360 × 840 pixel (4:1).', 'Διαλέξτε μια φαρδιά εικόνα ή αδειάστε το ύψος για να κρατήσει το σχήμα της.'],
+  'resize-image-for-zoom-background': ['resize-image-for-zoom-background', 'εικονικό φόντο Zoom', 'Τα εικονικά φόντα στο Zoom δουλεύουν καλύτερα σε 16:9· τα 1920 × 1080 pixel φαίνονται καθαρά στις περισσότερες οθόνες.', 'Ξεκινήστε από μια ευρεία εικόνα 16:9 για να μην παραμορφωθεί.'],
 };
 function site(t, [, , w, h]) {
   const [slug, name, why, tip] = sites[t.slug];

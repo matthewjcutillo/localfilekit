@@ -250,6 +250,9 @@ const sizeWhy = {
   'compress-image-to-2mb': 'Viele Websites, Marktplätze und E-Mail-Dienste begrenzen Bild-Uploads auf 2 MB.',
   'compress-jpeg-to-50kb': 'Handy-JPEGs sind meist 2–5 MB groß, weit mehr als die 50 KB, die viele Antragsformulare erlauben.',
   'compress-jpeg-to-500kb': 'Handy-JPEGs sind meist 2–5 MB groß, weit mehr als die 500 KB, die viele Websites und Foren erlauben.',
+  'compress-image-to-40kb': 'Prüfungs-, Bewerbungs- und Stipendienportale verlangen oft Fotos und Unterschriften unter 40 KB.',
+  'compress-image-to-150kb': 'Viele Anmeldeformulare, Schulportale und Profile begrenzen Bilder auf 150 KB.',
+  'compress-image-to-300kb': 'Online-Bewerbungen, Marktplätze und Foren erlauben oft nur 300 KB pro Foto.',
 };
 function size(t, [, kb, jpeg]) {
   const L = kb >= 1000 ? `${kb / 1000} MB` : `${kb} KB`;
@@ -282,6 +285,13 @@ const sites = {
   'resize-image-for-youtube-banner': ['bildgroesse-fuer-youtube-banner-aendern', 'YouTube-Banner', 'YouTube empfiehlt Kanalbanner mit 2560 × 1440 Pixeln. Text und Logos gehören in den mittleren Bereich von 1546 × 423, damit sie auch auf Handys zu sehen sind.', 'Nimm ein breites Bild im Format 16:9, damit nichts verzerrt wird.'],
   'resize-image-for-linkedin-banner': ['bildgroesse-fuer-linkedin-banner-aendern', 'LinkedIn-Banner', 'LinkedIn-Hintergrundbilder im Profil sind 1584 × 396 Pixel groß (4:1).', 'Nimm ein breites Bild oder lösch die Höhe, damit die Form erhalten bleibt.'],
   'resize-image-for-pinterest': ['bildgroesse-fuer-pinterest-pins-aendern', 'Pinterest-Pins', 'Pinterest empfiehlt Pins mit 1000 × 1500 Pixeln (2:3). Hohe Pins nehmen im Feed mehr Platz ein.', 'Nimm ein Bild im Hochformat 2:3 oder lösch die Höhe, damit die Form erhalten bleibt.'],
+  'resize-image-for-instagram-profile-picture': ['bildgroesse-fuer-instagram-profilbilder-aendern', 'Instagram-Profilbilder', 'Instagram zeigt Profilbilder mit 320 × 320 Pixeln an und schneidet sie rund zu.', 'Nimm ein quadratisches Foto mit dem Gesicht in der Mitte.'],
+  'resize-image-for-youtube-profile-picture': ['bildgroesse-fuer-youtube-profilbilder-aendern', 'YouTube-Profilbilder', 'YouTube empfiehlt ein Profilbild mit 800 × 800 Pixeln. Angezeigt wird es rund mit 98 × 98.', 'Nimm ein quadratisches Foto, damit nichts verzerrt wird.'],
+  'resize-image-for-facebook-post': ['bildgroesse-fuer-facebook-beitraege-aendern', 'Facebook-Beiträge', 'Bilder in Facebook-Beiträgen und Links wirken mit 1200 × 630 Pixeln (etwa 1,91:1) am schärfsten.', 'Nimm ein breites Bild oder lösch die Höhe, damit die Form erhalten bleibt.'],
+  'resize-image-for-linkedin-post': ['bildgroesse-fuer-linkedin-beitraege-aendern', 'LinkedIn-Beiträge', 'LinkedIn empfiehlt 1200 × 627 Pixel für Bilder in Beiträgen.', 'Nimm ein breites Bild oder lösch die Höhe, damit die Form erhalten bleibt.'],
+  'resize-image-for-twitch-banner': ['bildgroesse-fuer-twitch-banner-aendern', 'Twitch-Banner', 'Twitch-Profilbanner sind 1200 × 480 Pixel groß.', 'Nimm ein breites Bild im Format 5:2 oder lösch die Höhe, damit die Form erhalten bleibt.'],
+  'resize-image-for-etsy-banner': ['bildgroesse-fuer-etsy-shop-banner-aendern', 'Etsy-Shop-Banner', 'Das große Shop-Banner bei Etsy ist 3360 × 840 Pixel groß (4:1).', 'Nimm ein breites Bild oder lösch die Höhe, damit die Form erhalten bleibt.'],
+  'resize-image-for-zoom-background': ['bildgroesse-fuer-zoom-hintergruende-aendern', 'Zoom-Hintergründe', 'Virtuelle Hintergründe in Zoom funktionieren am besten im Format 16:9; 1920 × 1080 Pixel wirken auf den meisten Bildschirmen scharf.', 'Nimm am besten ein Bild im Breitbildformat 16:9, damit nichts verzerrt wird.'],
 };
 function site(t, [, , w, h]) {
   const [slug, name, why, tip] = sites[t.slug];

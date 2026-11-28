@@ -255,6 +255,9 @@ const sizeWhy = {
   'compress-image-to-2mb': 'Sok weboldal, piactér és e-mail-szolgáltatás 2 MB-ban korlátozza a feltölthető képeket.',
   'compress-jpeg-to-50kb': 'A telefonos JPEG-ek általában 2–5 MB-osak, jóval nagyobbak annál az 50 KB-nál, amit sok űrlap enged.',
   'compress-jpeg-to-500kb': 'A telefonos JPEG-ek általában 2–5 MB-osak, jóval nagyobbak annál az 500 KB-nál, amit sok weboldal és fórum enged.',
+  'compress-image-to-40kb': 'A vizsga-, álláspályázati és ösztöndíjportálok gyakran 40 KB alatti fotót és aláírást kérnek.',
+  'compress-image-to-150kb': 'Sok regisztrációs űrlap, iskolai portál és profil legfeljebb 150 KB méretű képet enged.',
+  'compress-image-to-300kb': 'Az online jelentkezések, piacterek és fórumok gyakran fotónként 300 KB-os korlátot szabnak.',
 };
 function size(t, [, kb, jpeg]) {
   const L = kb >= 1000 ? `${kb / 1000} MB` : `${kb} KB`;
@@ -287,6 +290,13 @@ const sites = {
   'resize-image-for-youtube-banner': ['kep-atmeretezes-youtube-bannerhez', 'YouTube-bannerhez', 'A YouTube 2560 × 1440 pixeles csatornabannert javasol. A szöveg és a logó a középső 1546 × 423-as sávba kerüljön, hogy telefonon is látszódjon.', 'Használj széles, 16:9 arányú képet, hogy ne torzuljon.'],
   'resize-image-for-linkedin-banner': ['kep-atmeretezes-linkedin-bannerhez', 'LinkedIn-bannerhez', 'A LinkedIn-profil háttérképe 1584 × 396 pixeles (4:1).', 'Használj széles képet, vagy töröld a magasságot, hogy megmaradjanak az arányai.'],
   'resize-image-for-pinterest': ['kep-atmeretezes-pinteresthez', 'Pinteresthez', 'A Pinterest 1000 × 1500 pixeles (2:3 arányú) pineket javasol. A magas pinek több helyet kapnak a hírfolyamban.', 'Indulj egy álló, 2:3 arányú képből, vagy töröld a magasságot, hogy megmaradjanak az arányai.'],
+  'resize-image-for-instagram-profile-picture': ['kep-atmeretezes-instagram-profilkephez', 'Instagram-profilképhez', 'Az Instagram a profilképeket 320 × 320 pixelen mutatja, és kör alakúra vágja.', 'Indulj egy négyzetes fotóból, középen az arcoddal.'],
+  'resize-image-for-youtube-profile-picture': ['kep-atmeretezes-youtube-profilkephez', 'YouTube-profilképhez', 'A YouTube 800 × 800 pixeles profilképet javasol. Kör alakban, 98 × 98 méretben jelenik meg.', 'Indulj egy négyzetes fotóból, hogy ne torzuljon.'],
+  'resize-image-for-facebook-post': ['kep-atmeretezes-facebook-bejegyzeshez', 'Facebook-bejegyzéshez', 'A Facebook-bejegyzések és -linkek képei 1200 × 630 pixelen (kb. 1,91:1) a legélesebbek.', 'Válassz egy széles képet, vagy töröld a magasságot, hogy megmaradjon az aránya.'],
+  'resize-image-for-linkedin-post': ['kep-atmeretezes-linkedin-bejegyzeshez', 'LinkedIn-bejegyzéshez', 'A LinkedIn 1200 × 627 pixelt javasol a bejegyzésekben megosztott képekhez.', 'Válassz egy széles képet, vagy töröld a magasságot, hogy megmaradjon az aránya.'],
+  'resize-image-for-twitch-banner': ['kep-atmeretezes-twitch-bannerhez', 'Twitch-bannerhez', 'A Twitch-profilbannerek 1200 × 480 pixelesek.', 'Használj széles, 5:2 arányú képet, vagy töröld a magasságot, hogy megmaradjon az aránya.'],
+  'resize-image-for-etsy-banner': ['kep-atmeretezes-etsy-boltbannerhez', 'Etsy-boltbannerhez', 'Az Etsy nagy boltbannere 3360 × 840 pixeles (4:1).', 'Válassz egy széles képet, vagy töröld a magasságot, hogy megmaradjon az aránya.'],
+  'resize-image-for-zoom-background': ['kep-atmeretezes-zoom-hatterhez', 'Zoom-háttérhez', 'A Zoom virtuális hátterei 16:9 arányban mutatnak a legjobban; az 1920 × 1080 pixel a legtöbb képernyőn éles.', 'Indulj egy széles, 16:9 arányú képből, hogy ne torzuljon.'],
 };
 function site(t, [, , w, h]) {
   const [slug, forX, why, tip] = sites[t.slug];
