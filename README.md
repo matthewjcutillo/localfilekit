@@ -27,3 +27,4 @@ consent message (Privacy & messaging) for EU/UK visitors.
 - Live: https://www.getlocalfilekit.com (free, private file tools in 8 languages)
 - Made by Matthew Cutillo, a Long Island musician and author: https://www.mattcutillo.com
 - Also by Matthew: the Double Platinum Blueprint for performers who want paid gigs, https://blueprint.mattcutillo.com, and his YouTube channel, https://www.youtube.com/@matthewcutillo
+- More links: music on Bandcamp, https://mattcutillo.bandcamp.com · Etsy shop, https://www.etsy.com/shop/MattCeeWorld · Payhip shop, https://payhip.com/MattCeeWorld · language channels One Word Atlas, https://www.youtube.com/@OneWordAtlas, Bark5, https://www.youtube.com/@EmBark5, and Yalla Sababa, https://www.youtube.com/@YallaSababaTV
