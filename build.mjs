@@ -123,6 +123,34 @@ function howToHeading(t, L, en) {
   return L.howTo + ': ' + esc(L.lang === 'de' ? t.h1 : lcFirst(t.h1));
 }
 
+
+// English tool pages link to the guide that walks through them.
+const GUIDE_LINKS = {
+  'compress-photo-for-email': ['/guides/compress-press-kit-photo-for-email/', 'How to compress a press-kit photo for email'],
+  'm4a-to-mp3': ['/guides/voice-memo-to-mp3/', 'How to turn a voice memo into an MP3'],
+  'video-to-mp3': ['/guides/live-stream-video-to-mp3/', 'How to pull the audio from a live-stream video'],
+  'mp4-to-mp3': ['/guides/live-stream-video-to-mp3/', 'How to pull the audio from a live-stream video'],
+  'compress-video': ['/guides/shrink-video-for-email-or-whatsapp/', 'How to shrink a video for email or WhatsApp'],
+  'video-to-gif': ['/guides/make-a-gif-from-a-video/', 'How to make a GIF from a video clip'],
+  'mp4-to-gif': ['/guides/make-a-gif-from-a-video/', 'How to make a GIF from a video clip'],
+  'resize-image-for-etsy-banner': ['/guides/etsy-product-photo-size/', 'Etsy product photo and banner sizes'],
+  'resize-image-for-shopify-product-image': ['/guides/etsy-product-photo-size/', 'Etsy product photo and banner sizes'],
+  'resize-image-for-podcast-cover': ['/guides/podcast-and-audiobook-cover-size/', 'Podcast and audiobook cover size'],
+  'resize-image-for-album-cover': ['/guides/podcast-and-audiobook-cover-size/', 'Podcast and audiobook cover size'],
+  'compress-image-to-100kb': ['/guides/compress-photo-under-100kb-for-online-form/', 'How to compress a photo under 100 KB for an online form'],
+  'mov-to-mp4': ['/guides/convert-iphone-video-to-mp4-or-mp3/', 'How to convert an iPhone video to MP4 or MP3'],
+  'jpg-to-pdf': ['/guides/turn-phone-photos-into-one-pdf/', 'How to turn phone photos into one PDF'],
+  'resize-image-for-youtube-thumbnail': ['/guides/youtube-image-sizes/', 'YouTube image sizes'],
+  'resize-image-for-instagram': ['/guides/social-media-image-sizes/', 'Social media image sizes cheat sheet'],
+};
+const guideLink = (en, L) => (L === EN && GUIDE_LINKS[en]) ? `<p class="guide-link">Guide: <a href="${GUIDE_LINKS[en][0]}">${esc(GUIDE_LINKS[en][1])}</a></p>` : '';
+// HowTo schema for guides: steps are read from the guide's first <ol>.
+function howToSchema(slug, title, body) {
+  const ol = body.match(/<ol>([\s\S]*?)<\/ol>/);
+  if (!slug.startsWith('guides/') || !ol) return [];
+  const steps = [...ol[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+  return [{ '@context': 'https://schema.org', '@type': 'HowTo', name: title.replace(/ – .*$/, ''), step: steps.map((text, i) => ({ '@type': 'HowToStep', position: i + 1, text })) }];
+}
 function toolPage(t, L = EN) {
   const en = t.en || t.slug;
   const cat = categories.find((c) => c.id === t.cat);
@@ -140,7 +168,7 @@ ${adSlot('top')}
 <div class="prose">
 <h2>${howToHeading(t, L, en)}</h2>
 <ol class="steps">${t.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
-<p>${esc(t.intro)}</p>
+<p>${esc(t.intro)}</p>${guideLink(en, L)}
 <h2>${S ? S.freeH : 'Free, private and no sign-up'}</h2>
 <p>${S ? esc(S.freeP(NAME)) : `${esc(NAME)} runs entirely in your web browser. Your files are processed on your own device and are never sent to a server, so they stay private and there are no upload waits, no account and no watermark.`}</p>
 <h2>${S ? S.questions : 'Questions'}</h2>
@@ -223,7 +251,8 @@ const pages = {
   guides: ['Guides', `Guides – ${NAME}`, `Practical how-to guides for compressing, converting and combining files for free with ${NAME}.`, `
 <h1>Guides</h1>
 <p class="lead">Short, practical answers to everyday file jobs, each with a free tool that runs in your browser.</p>
-<ul><li><a href="/guides/compress-photo-under-100kb-for-online-form/">How to Compress a Photo Under 100 KB for an Online Form</a></li><li><a href="/guides/convert-iphone-video-to-mp4-or-mp3/">How to Convert an iPhone Video (MOV) to MP4 or MP3</a></li><li><a href="/guides/turn-phone-photos-into-one-pdf/">How to Turn Phone Photos Into One PDF</a></li><li><a href="/guides/social-media-image-sizes/">Social Media Image Sizes Cheat Sheet (Instagram, Facebook, X, LinkedIn, Pinterest)</a></li><li><a href="/guides/youtube-image-sizes/">YouTube Image Sizes: Thumbnail, Banner, Profile Picture and Watermark</a></li></ul>`],
+<ul><li><a href="/guides/compress-photo-under-100kb-for-online-form/">How to Compress a Photo Under 100 KB for an Online Form</a></li><li><a href="/guides/convert-iphone-video-to-mp4-or-mp3/">How to Convert an iPhone Video (MOV) to MP4 or MP3</a></li><li><a href="/guides/turn-phone-photos-into-one-pdf/">How to Turn Phone Photos Into One PDF</a></li><li><a href="/guides/social-media-image-sizes/">Social Media Image Sizes Cheat Sheet (Instagram, Facebook, X, LinkedIn, Pinterest)</a></li><li><a href="/guides/youtube-image-sizes/">YouTube Image Sizes: Thumbnail, Banner, Profile Picture and Watermark</a></li><li><a href="/guides/compress-press-kit-photo-for-email/">How to Compress a Press-Kit Photo for Email</a></li><li><a href="/guides/voice-memo-to-mp3/">How to Turn a Voice Memo Into an MP3</a></li><li><a href="/guides/live-stream-video-to-mp3/">How to Pull the Audio From a Live-Stream Video as MP3</a></li><li><a href="/guides/shrink-video-for-email-or-whatsapp/">How to Shrink a Video to Send by Email or WhatsApp</a></li><li><a href="/guides/make-a-gif-from-a-video/">How to Make a GIF From a Video Clip</a></li><li><a href="/guides/etsy-product-photo-size/">Etsy Product Photo and Banner Sizes</a></li><li><a href="/guides/podcast-and-audiobook-cover-size/">Podcast and Audiobook Cover Size</a></li></ul>
+<p>Gigging, streaming or releasing music? See <a href="/tools-for-musicians/">free file tools for musicians</a>.</p>`],
   'guides/compress-photo-under-100kb-for-online-form': ['Compress a photo under 100 KB', `How to Compress a Photo Under 100 KB for an Online Form – ${NAME}`, `Shrink a phone photo or scan below 100 KB (or 50 KB, 20 KB) for job, exam and ID forms, free and without uploading it anywhere.`, `
 <h1>How to compress a photo under 100 KB for an online form</h1>
 <p class="lead">Open <a href="/compress-image-to-100kb/">Compress Image to 100 KB</a>, drop in your photo, and download the copy. It comes out at 100 KB or a little under, with the best quality that fits.</p>
@@ -257,6 +286,80 @@ const pages = {
 <p>Make a PDF of the new pages, then join both with <a href="/merge-pdf/">Merge PDF</a>. To fix a sideways page, use <a href="/rotate-pdf/">Rotate PDF</a>.</p>
 <h2>PDF too large to email?</h2>
 <p>Shrink the photos first with <a href="/compress-photo-for-email/">Compress Photos for Email</a>, then make the PDF.</p>`],
+  'guides/compress-press-kit-photo-for-email': ['Compress a press-kit photo for email', `How to Compress a Press-Kit Photo for Email (Musicians, Bands, Speakers) – ${NAME}`, `Shrink a high-resolution promo photo so it attaches to a booking email without bouncing, and still looks sharp on screen. Free, no upload.`, `
+<h1>How to compress a press-kit photo for email</h1>
+<p class="lead">Open <a href="/compress-photo-for-email/">Compress Photos for Email</a>, add the photo, and download the copy. It comes out around 1600 px wide and a few hundred KB, sharp on any screen and light enough for any inbox.</p>
+<h2>Why big promo photos cause trouble</h2>
+<p>A photographer's file is often 8 to 20 MB. Many mail servers cap attachments near 10 to 25 MB in total, and a heavy email loads slowly on a phone, which is where most event planners and venue managers read it first.</p>
+<h2>Step by step</h2>
+<ol><li>Pick one strong photo. One is better than five in a first email.</li><li>Open <a href="/compress-photo-for-email/">Compress Photos for Email</a> and add it.</li><li>Download the smaller copy and attach it, or place it in the body of the email.</li><li>Keep the full-size original for print and for anyone who asks for it.</li></ol>
+<h2>Need an exact file size?</h2>
+<p>Some booking forms and directories set a limit. Use <a href="/compress-image-to-500kb/">500 KB</a>, <a href="/compress-image-to-200kb/">200 KB</a> or <a href="/compress-image-to-100kb/">100 KB</a>.</p>
+<h2>Photo for an email signature?</h2>
+<p>Use <a href="/resize-image-for-email-signature/">Resize for an email signature</a>, which sets the width to 300 px.</p>`],
+  'guides/voice-memo-to-mp3': ['Turn a voice memo into an MP3', `How to Turn a Voice Memo (M4A) Into an MP3 – ${NAME}`, `Convert iPhone Voice Memos and Android recordings from M4A to MP3 so they play and upload anywhere. Free, in your browser, no upload.`, `
+<h1>How to turn a voice memo into an MP3</h1>
+<p class="lead">Open <a href="/m4a-to-mp3/">M4A to MP3</a>, add the recording, and download the MP3. It runs in your browser, so a song idea or a private note never leaves your device.</p>
+<h2>Why convert</h2>
+<p>iPhone Voice Memos are saved as M4A. Some websites, older players, car stereos and editing apps only take MP3. MP3 also makes a smaller file to email or share.</p>
+<h2>Step by step</h2>
+<ol><li>Share the memo from the Voice Memos app to Files, or AirDrop it to your computer.</li><li>Open <a href="/m4a-to-mp3/">M4A to MP3</a> and add the file.</li><li>Choose 192 kbps for speech or 320 kbps for music.</li><li>Download the MP3.</li></ol>
+<h2>Recorded a WAV instead?</h2>
+<p>Use <a href="/wav-to-mp3/">WAV to MP3</a>. To pull the sound from a video, use <a href="/video-to-mp3/">Video to MP3</a>.</p>`],
+  'guides/live-stream-video-to-mp3': ['Pull the audio from a live-stream video', `How to Pull the Audio From a Live-Stream Video as MP3 – ${NAME}`, `Save the sound from your own live stream, gig video or rehearsal recording as an MP3 to listen back, share or post. Free, private, no upload.`, `
+<h1>How to pull the audio from a live-stream video as MP3</h1>
+<p class="lead">Download your own stream recording, open <a href="/video-to-mp3/">Video to MP3</a> (or <a href="/mp4-to-mp3/">MP4 to MP3</a>), add the file, and download the MP3.</p>
+<h2>What it's good for</h2>
+<ul><li>Listening back to a set in the car or on a walk.</li><li>Sending a rough mix of a song to a bandmate.</li><li>Posting a short audio clip or podcast segment from a talk stream.</li></ul>
+<h2>Step by step</h2>
+<ol><li>Download the recording of your own stream from your streaming dashboard.</li><li>Open <a href="/video-to-mp3/">Video to MP3</a> and add the file. Long streams take a while, so keep the tab open.</li><li>Pick 320 kbps for music or 128 kbps for talk.</li><li>Download the MP3.</li></ol>
+<h2>Only need a short part?</h2>
+<p>Trim the video on your phone first, then convert just that clip. It's much faster than converting a three-hour stream.</p>
+<p>Only convert recordings you own or have permission to use.</p>`],
+  'guides/shrink-video-for-email-or-whatsapp': ['Shrink a video for email or WhatsApp', `How to Shrink a Video to Send by Email or WhatsApp – ${NAME}`, `Make a phone video small enough to email or send in a chat app, free in your browser with no upload and no watermark.`, `
+<h1>How to shrink a video to send by email or WhatsApp</h1>
+<p class="lead">Open <a href="/compress-video/">Compress Video</a>, add the video, and download the smaller MP4.</p>
+<h2>The limits you run into</h2>
+<p>Gmail attachments stop at 25 MB, and Outlook at 20 MB. Chat apps also shrink or refuse big files. A one-minute phone video in 4K can be several hundred MB.</p>
+<h2>Step by step</h2>
+<ol><li>Open <a href="/compress-video/">Compress Video</a> and add the file.</li><li>Keep the tab open while it works. It takes about as long as the video plays.</li><li>Download the MP4 and check its size.</li><li>Still too big? Run it again, or trim the video shorter on your phone first.</li></ol>
+<h2>iPhone video that won't play on a PC?</h2>
+<p>Convert it with <a href="/mov-to-mp4/">MOV to MP4</a> first. See the <a href="/guides/convert-iphone-video-to-mp4-or-mp3/">iPhone video guide</a>.</p>`],
+  'guides/make-a-gif-from-a-video': ['Make a GIF from a video', `How to Make a GIF From a Video Clip – ${NAME}`, `Turn a short video clip into an animated GIF for a website, email or chat, free in your browser with no upload and no watermark.`, `
+<h1>How to make a GIF from a video clip</h1>
+<p class="lead">Open <a href="/video-to-gif/">Video to GIF</a>, add a short clip, and download the GIF.</p>
+<h2>Keep it short</h2>
+<p>GIFs get large fast. Two to six seconds is the sweet spot for a reaction, a product spin or a guitar lick.</p>
+<h2>Step by step</h2>
+<ol><li>Trim the moment you want on your phone, or pick a short clip.</li><li>Open <a href="/video-to-gif/">Video to GIF</a> (<a href="/mp4-to-gif/">MP4 to GIF</a> for MP4 files) and add it.</li><li>Download the GIF.</li></ol>
+<h2>GIF too big?</h2>
+<p>Use a shorter clip, or a smaller video. For social posts, a short MP4 often looks better than a GIF and is smaller; <a href="/compress-video/">Compress Video</a> helps there.</p>`],
+  'guides/etsy-product-photo-size': ['Etsy product photo size', `Etsy Product Photo and Banner Sizes – ${NAME}`, `The photo sizes that look sharp on Etsy listings, thumbnails and shop banners, with a free resizer and compressor for each.`, `
+<h1>Etsy product photo and banner sizes</h1>
+<p class="lead">Use photos at least 2000 px on the shortest side for listings, and a 3360 × 840 banner for the shop. The tools below run in your browser.</p>
+<table><thead><tr><th>Image</th><th>Size</th><th>Tool</th></tr></thead><tbody><tr><td>Listing photo</td><td>2000 px or more on the shortest side (4:3 shows best)</td><td><a href="/resize-image/">Resize Image</a></td></tr><tr><td>Square product photo</td><td>2048 × 2048</td><td><a href="/resize-image-for-shopify-product-image/">Resize</a></td></tr><tr><td>Large shop banner</td><td>3360 × 840</td><td><a href="/resize-image-for-etsy-banner/">Resize</a></td></tr><tr><td>Listing photo file size</td><td>keep it light, under about 1 MB</td><td><a href="/compress-image-to-1mb/">Compress to 1 MB</a></td></tr></tbody></table>
+<h2>Tips that sell</h2>
+<ul><li>Keep the product in the middle. Etsy crops thumbnails to a square in search.</li><li>Use daylight and a plain background for the first photo, then show the item in use.</li><li>For apparel mockups, show one flat lay and one worn shot.</li></ul>
+<p>More sizes: <a href="/guides/social-media-image-sizes/">social media image sizes</a>.</p>`],
+  'guides/podcast-and-audiobook-cover-size': ['Podcast and audiobook cover size', `Podcast and Audiobook Cover Size (3000 × 3000) – ${NAME}`, `The square cover sizes Spotify, Apple Podcasts and audiobook stores expect, with a free resizer and compressor that run in your browser.`, `
+<h1>Podcast and audiobook cover size</h1>
+<p class="lead">Make your cover a 3000 × 3000 pixel square. Open <a href="/resize-image-for-podcast-cover/">Resize for a podcast cover</a>, add your art, and download it.</p>
+<table><thead><tr><th>Where</th><th>Size</th></tr></thead><tbody><tr><td>Apple Podcasts</td><td>1400 × 1400 to 3000 × 3000, square, JPG or PNG</td></tr><tr><td>Spotify podcasts</td><td>square, high resolution (3000 × 3000 is safe)</td></tr><tr><td>Audiobook stores</td><td>square; 3000 × 3000 covers most stores</td></tr><tr><td>Album art for music distributors</td><td>3000 × 3000 (<a href="/resize-image-for-album-cover/">Resize</a>)</td></tr></tbody></table>
+<h2>Design for a tiny tile</h2>
+<ul><li>Most people see your cover at thumbnail size, so use big words and one clear image.</li><li>Keep text away from the edges.</li><li>If a store rejects the file size, use <a href="/compress-image-to-2mb/">Compress Image to 2 MB</a>.</li></ul>`],
+  'tools-for-musicians': ['Free tools for musicians', `Free File Tools for Musicians and Performers – ${NAME}`, `Free, private browser tools for the files a working musician handles: promo photos, album art, voice memos, stream audio, video clips and PDF set lists.`, `
+<h1>Free file tools for musicians</h1>
+<p class="lead">${esc(NAME)} was built by a working musician. These are the tools that cover the everyday file jobs of gigging, streaming and releasing music. Nothing is uploaded.</p>
+<h2>Photos and artwork</h2>
+<ul><li><a href="/compress-photo-for-email/">Compress a promo photo for a booking email</a> (<a href="/guides/compress-press-kit-photo-for-email/">guide</a>)</li><li><a href="/resize-image-for-album-cover/">Album cover, 3000 × 3000</a></li><li><a href="/resize-image-for-bandcamp-album-art/">Bandcamp album art</a></li><li><a href="/resize-image-for-podcast-cover/">Podcast or audiobook cover</a> (<a href="/guides/podcast-and-audiobook-cover-size/">guide</a>)</li><li><a href="/resize-image-for-youtube-thumbnail/">YouTube thumbnail</a> and <a href="/resize-image-for-youtube-banner/">channel banner</a></li><li><a href="/resize-image-for-twitch-banner/">Twitch banner</a></li><li><a href="/resize-image-for-tiktok-cover/">TikTok video cover</a></li><li><a href="/resize-image-for-etsy-banner/">Etsy merch shop banner</a> (<a href="/guides/etsy-product-photo-size/">guide</a>)</li><li><a href="/resize-image-for-email-signature/">Email signature photo</a></li></ul>
+<h2>Audio</h2>
+<ul><li><a href="/m4a-to-mp3/">Voice memo (M4A) to MP3</a> (<a href="/guides/voice-memo-to-mp3/">guide</a>)</li><li><a href="/wav-to-mp3/">WAV mix to MP3</a></li><li><a href="/video-to-mp3/">Live-stream or gig video to MP3</a> (<a href="/guides/live-stream-video-to-mp3/">guide</a>)</li></ul>
+<h2>Video</h2>
+<ul><li><a href="/compress-video/">Shrink a clip to send</a> (<a href="/guides/shrink-video-for-email-or-whatsapp/">guide</a>)</li><li><a href="/mov-to-mp4/">iPhone MOV to MP4</a></li><li><a href="/video-to-gif/">Clip to GIF</a> (<a href="/guides/make-a-gif-from-a-video/">guide</a>)</li></ul>
+<h2>Paperwork</h2>
+<ul><li><a href="/jpg-to-pdf/">Set list or contract photos to one PDF</a></li><li><a href="/merge-pdf/">Merge a rider, stage plot and invoice</a></li></ul>
+<h2>Made by</h2>
+<p><a href="https://www.mattcutillo.com/">Matthew Cutillo</a>, a Long Island musician. <a href="https://www.youtube.com/@matthewcutillo/streams">Live streams on YouTube</a> · <a href="https://mattcutillo.bandcamp.com">Bandcamp</a> · <a href="https://blueprint.mattcutillo.com/">Double Platinum Blueprint for performers</a> · <a href="https://www.etsy.com/shop/MattCeeWorld">MattCeeWorld on Etsy</a></p>`],
   about: ['About', `About ${NAME}`, `${NAME} offers free, private file tools that run in your browser.`, `
 <h1>About ${esc(NAME)}</h1>
 <p>${esc(NAME)} is a set of free tools for everyday file jobs: making photos smaller, converting image formats, pulling the audio out of a video, and merging or splitting PDFs.</p>
@@ -327,7 +430,7 @@ for (const L of OTHER) {
   for (const t of toolsIn(L)) write(`${L.prefix.slice(1)}/${t.slug}/index.html`, toolPage(t, L));
 }
 for (const [slug, [name, title, desc, body]] of Object.entries(pages)) {
-  write(`${slug}/index.html`, layout({ title, desc, pathname: `/${slug}/`, body: `<p class="crumbs"><a href="/">Home</a> › ${esc(name)}</p><div class="prose">${body}</div>` }));
+  write(`${slug}/index.html`, layout({ title, desc, pathname: `/${slug}/`, schema: howToSchema(slug, title, body), body: `<p class="crumbs"><a href="/">Home</a> › ${esc(name)}</p><div class="prose">${body}</div>` }));
 }
 write('404.html', layout({ title: `Page not found – ${NAME}`, desc: 'Page not found.', pathname: '/404/', noindex: true, body: `<h1>Page not found</h1><p class="lead">That page doesn’t exist. Pick a tool below.</p><div class="grid">${tools.slice(0, 12).map(tile).join('')}</div>` }));
 

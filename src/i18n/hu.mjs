@@ -306,6 +306,9 @@ const sites = {
   'resize-image-for-shopify-product-image': ['kep-atmeretezes-shopify-termekkephez', 'Shopify-termékképhez', 'A Shopify 2048 × 2048 pixeles, négyzetes termékképeket javasol, hogy a nagyítás éles legyen.', 'Indulj egy négyzetes fotóból, hogy ne torzuljon.'],
   'resize-image-for-bandcamp-album-art': ['kep-atmeretezes-bandcamp-albumboritohoz', 'Bandcamp-albumborítóhoz', 'A Bandcamp legalább 1400 × 1400 pixeles, négyzetes albumborítót kér.', 'Indulj egy négyzetes képből, hogy ne torzuljon.'],
   'resize-image-for-album-cover': ['kep-atmeretezes-albumboritohoz', 'albumborítóhoz', 'A legtöbb zenei terjesztő 3000 × 3000 pixeles, négyzetes borítót kér.', 'Indulj egy négyzetes képből, hogy ne torzuljon.'],
+  'resize-image-for-podcast-cover': ['kep-atmeretezes-podcastboritohoz', 'podcastborítóhoz', 'A Spotify és az Apple Podcasts négyzetes borítót kér 1400 × 1400 és 3000 × 3000 pixel között; a 3000 × 3000 a biztos választás.', 'Indulj négyzetes képből, és használj nagy betűket, hogy kicsiben is olvasható legyen.'],
+  'resize-image-for-tiktok-cover': ['kep-atmeretezes-tiktok-videoboritohoz', 'TikTok-videóborítóhoz', 'A TikTok-videók és a borítóik 1080 × 1920 pixelesek (9:16).', 'Indulj álló, 9:16-os fotóból, vagy töröld a magasságot, hogy megmaradjon az aránya.'],
+  'resize-image-for-email-signature': ['kep-atmeretezes-e-mail-alairashoz', 'e-mail-aláíráshoz', 'Az e-mail-aláírás képei körülbelül 300 pixel szélesen mutatnak jól; a nagyobbak egyes levelezőkben óriásinak tűnnek, vagy letiltják őket.', 'Csak a szélesség van megadva, így a logód vagy a fotód megtartja az arányát.'],
   'resize-image-for-youtube-watermark': ['kep-atmeretezes-youtube-vizjelhez', 'YouTube-vízjelhez', 'A YouTube 150 × 150 pixeles képet javasol a videók vízjeléhez.', 'Használj egyszerű, négyzetes logót, hogy kis méretben is olvasható legyen.'],
 };
 function site(t, [, , w, h]) {

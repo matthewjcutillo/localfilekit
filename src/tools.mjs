@@ -534,5 +534,8 @@ export const tools = [
   forSite('resize-image-for-shopify-product-image', 'a Shopify product image', 2048, 2048, 'Shopify recommends square product images of 2048 × 2048 pixels so zoom looks sharp.', 'Start from a square photo so nothing is stretched.'),
   forSite('resize-image-for-bandcamp-album-art', 'Bandcamp album art', 1400, 1400, 'Bandcamp asks for square album art of at least 1400 × 1400 pixels.', 'Start from a square image so nothing is stretched.'),
   forSite('resize-image-for-album-cover', 'album cover art', 3000, 3000, 'Most music distributors ask for square album covers at 3000 × 3000 pixels.', 'Start from a square image so nothing is stretched.'),
+  forSite('resize-image-for-podcast-cover', 'a podcast cover', 3000, 3000, 'Spotify and Apple Podcasts ask for square cover art between 1400 × 1400 and 3000 × 3000 pixels; 3000 × 3000 is the safe choice.', 'Start from a square image and keep text large so it reads as a small tile.'),
+  forSite('resize-image-for-tiktok-cover', 'a TikTok video cover', 1080, 1920, 'TikTok videos and their covers are 1080 × 1920 pixels (9:16).', 'Start from a tall 9:16 photo, or clear the height to keep its shape.'),
+  forSite('resize-image-for-email-signature', 'an email signature', 300, 0, 'Email signature images look right at about 300 pixels wide; bigger images can show up huge or get blocked in some mail apps.', 'Only the width is set, so your logo or photo keeps its shape.'),
   forSite('resize-image-for-youtube-watermark', 'a YouTube video watermark', 150, 150, 'YouTube recommends a 150 × 150 pixel image for the video watermark.', 'Use a simple square logo so it reads at a small size.'),
 ];
