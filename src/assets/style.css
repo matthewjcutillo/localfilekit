@@ -1,14 +1,14 @@
 :root{
   --bg:#f7f8fa;--card:#fff;--text:#1b1f24;--muted:#5b6470;--line:#e3e6ea;
-  --brand:#1f6feb;--brand-ink:#fff;--brand-soft:#e8f0fe;--ok:#1a7f37;--err:#cf222e;
+  --brand:#1f6feb;--link:#1a63d6;--brand-ink:#fff;--brand-soft:#e8f0fe;--ok:#1a7f37;--err:#cf222e;
   --radius:12px;--shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root{--bg:#0f1216;--card:#171b21;--text:#e6e9ee;--muted:#9aa4b1;--line:#2a313a;--brand:#4c8dff;--brand-soft:#1b2a44;--ok:#3fb950;--err:#ff7b72}}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1216;--card:#171b21;--text:#e6e9ee;--muted:#9aa4b1;--line:#2a313a;--brand:#4c8dff;--link:#4c8dff;--brand-soft:#1b2a44;--ok:#3fb950;--err:#ff7b72}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
-a{color:var(--brand)}
+a{color:var(--link)}
 img{max-width:100%;height:auto}
 .wrap{max-width:960px;margin:0 auto;padding:0 16px}
 header.site{background:var(--card);border-bottom:1px solid var(--line)}
@@ -28,6 +28,21 @@ h3{font-size:17px;margin:20px 0 6px}
 .badge{display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);color:var(--text);border-radius:999px;padding:4px 12px;font-size:14px;margin-bottom:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
 .tool{margin:8px 0 20px}
+/* Reserve the tool card's height so the page doesn't jump when the script draws it (CLS) */
+.tool[data-family]{min-height:265px}
+.tool[data-family=image],.tool[data-family=audio]{min-height:286px}
+.tool[data-mode=split],.tool[data-mode=images]{min-height:331px}
+@media (max-width:699px){
+.tool[data-family=image]{min-height:336px}
+.tool[data-family=image][data-mode=compress],.tool[data-family=image][data-mode=resize]{min-height:415px}
+.tool[data-family=audio],.tool[data-family=pdf]{min-height:290px}
+.tool[data-family=audio]{min-height:311px}
+.tool[data-family=audio][data-mode=compress]{min-height:339px}
+.tool[data-family=video]{min-height:297px}
+.tool[data-mode=gif],.tool[data-mode=rotate]{min-height:376px}
+.tool[data-mode=images]{min-height:356px}
+.tool[data-mode=split]{min-height:435px}
+}
 .drop{display:block;border:2px dashed var(--line);border-radius:var(--radius);padding:28px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
 .drop:hover,.drop.over{border-color:var(--brand);background:var(--brand-soft)}
 .drop strong{display:block;font-size:18px;margin-bottom:4px}

@@ -37,6 +37,13 @@ const toolsIn = (L) => tools.map((t) => toolIn(L, t.slug));
 const catName = (L, c) => (L === EN ? c.name : L.cats[c.id]);
 const altsFor = (f) => Object.fromEntries(LANGS.map((x) => [x.lang, f(x)]));
 const toolPath = (L, slug) => `${L.prefix}/${toolIn(L, slug).slug}/`;
+// Translated guides and pages: each language module's guides(name) returns them keyed by the English page key.
+const GUIDES_IN = new Map(MODS.map((m) => [m.ui, m.guides ? m.guides(NAME) : {}]));
+const pagePath = (L, key) => {
+  if (L === EN) return `/${key}/`;
+  const g = GUIDES_IN.get(L)[key];
+  return g ? `${L.prefix}/${g.slug}/` : `/${key}/`;
+};
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
@@ -96,7 +103,7 @@ ${schema.map(ld).join('\n')}
 ${body}
 </div></main>
 <footer class="site"><div class="wrap">
-<nav aria-label="Site"><a href="/guides/">${L.footNav.guides || 'Guides'}</a><a href="/about/">${L.footNav.about}</a><a href="/privacy/">${L.footNav.privacy}</a><a href="/terms/">${L.footNav.terms}</a><a href="/contact/">${L.footNav.contact}</a></nav>
+<nav aria-label="Site"><a href="${L.prefix}/guides/">${L.footNav.guides || 'Guides'}</a><a href="/about/">${L.footNav.about}</a><a href="/privacy/">${L.footNav.privacy}</a><a href="/terms/">${L.footNav.terms}</a><a href="/contact/">${L.footNav.contact}</a></nav>
 ${findUs(L)}
 ${badges()}
 <div>© ${YEAR} ${esc(NAME)}. ${L.footer}</div>
@@ -130,6 +137,7 @@ const GUIDE_LINKS = {
   'm4a-to-mp3': ['/guides/voice-memo-to-mp3/', 'How to turn a voice memo into an MP3'],
   'video-to-mp3': ['/guides/live-stream-video-to-mp3/', 'How to pull the audio from a live-stream video'],
   'mp4-to-mp3': ['/guides/live-stream-video-to-mp3/', 'How to pull the audio from a live-stream video'],
+  'compress-mp3': ['/guides/voice-memo-to-mp3/', 'How to turn a voice memo into an MP3'],
   'compress-video': ['/guides/shrink-video-for-email-or-whatsapp/', 'How to shrink a video for email or WhatsApp'],
   'video-to-gif': ['/guides/make-a-gif-from-a-video/', 'How to make a GIF from a video clip'],
   'mp4-to-gif': ['/guides/make-a-gif-from-a-video/', 'How to make a GIF from a video clip'],
@@ -143,13 +151,20 @@ const GUIDE_LINKS = {
   'resize-image-for-youtube-thumbnail': ['/guides/youtube-image-sizes/', 'YouTube image sizes'],
   'resize-image-for-instagram': ['/guides/social-media-image-sizes/', 'Social media image sizes cheat sheet'],
 };
-const guideLink = (en, L) => (L === EN && GUIDE_LINKS[en]) ? `<p class="guide-link">Guide: <a href="${GUIDE_LINKS[en][0]}">${esc(GUIDE_LINKS[en][1])}</a></p>` : '';
+const GUIDE_LABEL = { en: 'Guide', es: 'Guía', pt: 'Guia', de: 'Anleitung', ru: 'Руководство', el: 'Οδηγός', hu: 'Útmutató', ka: 'გზამკვლევი' };
+function guideLink(en, L) {
+  const g = GUIDE_LINKS[en];
+  if (!g) return '';
+  if (L === EN) return `<p class="guide-link">Guide: <a href="${g[0]}">${esc(g[1])}</a></p>`;
+  const key = g[0].slice(1, -1), tr = GUIDES_IN.get(L)?.[key];
+  return tr ? `<p class="guide-link">${GUIDE_LABEL[L.lang]}: <a href="${pagePath(L, key)}">${esc(tr.name)}</a></p>` : '';
+}
 // HowTo schema for guides: steps are read from the guide's first <ol>.
-function howToSchema(slug, title, body) {
+function howToSchema(slug, title, body, L = EN) {
   const ol = body.match(/<ol>([\s\S]*?)<\/ol>/);
   if (!slug.startsWith('guides/') || !ol) return [];
   const steps = [...ol[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
-  return [{ '@context': 'https://schema.org', '@type': 'HowTo', name: title.replace(/ – .*$/, ''), step: steps.map((text, i) => ({ '@type': 'HowToStep', position: i + 1, text })) }];
+  return [{ '@context': 'https://schema.org', '@type': 'HowTo', name: title.replace(/ – .*$/, ''), inLanguage: L.lang, step: steps.map((text, i) => ({ '@type': 'HowToStep', position: i + 1, text })) }];
 }
 function toolPage(t, L = EN) {
   const en = t.en || t.slug;
@@ -305,7 +320,9 @@ const pages = {
 <h2>Step by step</h2>
 <ol><li>Share the memo from the Voice Memos app to Files, or AirDrop it to your computer.</li><li>Open <a href="/m4a-to-mp3/">M4A to MP3</a> and add the file.</li><li>Choose 192 kbps for speech or 320 kbps for music.</li><li>Download the MP3.</li></ol>
 <h2>Recorded a WAV instead?</h2>
-<p>Use <a href="/wav-to-mp3/">WAV to MP3</a>. To pull the sound from a video, use <a href="/video-to-mp3/">Video to MP3</a>.</p>`],
+<p>Use <a href="/wav-to-mp3/">WAV to MP3</a>. To pull the sound from a video, use <a href="/video-to-mp3/">Video to MP3</a>.</p>
+<h2>MP3 still too big to send?</h2>
+<p>Use <a href="/compress-mp3/">Compress MP3</a> and pick 64 kbps mono. Speech still sounds clear at a fraction of the size.</p>`],
   'guides/live-stream-video-to-mp3': ['Pull the audio from a live-stream video', `How to Pull the Audio From a Live-Stream Video as MP3 – ${NAME}`, `Save the sound from your own live stream, gig video or rehearsal recording as an MP3 to listen back, share or post. Free, private, no upload.`, `
 <h1>How to pull the audio from a live-stream video as MP3</h1>
 <p class="lead">Download your own stream recording, open <a href="/video-to-mp3/">Video to MP3</a> (or <a href="/mp4-to-mp3/">MP4 to MP3</a>), add the file, and download the MP3.</p>
@@ -315,6 +332,8 @@ const pages = {
 <ol><li>Download the recording of your own stream from your streaming dashboard.</li><li>Open <a href="/video-to-mp3/">Video to MP3</a> and add the file. Long streams take a while, so keep the tab open.</li><li>Pick 320 kbps for music or 128 kbps for talk.</li><li>Download the MP3.</li></ol>
 <h2>Only need a short part?</h2>
 <p>Trim the video on your phone first, then convert just that clip. It's much faster than converting a three-hour stream.</p>
+<h2>MP3 too large to share?</h2>
+<p>A long set at 320 kbps adds up fast. <a href="/compress-mp3/">Compress MP3</a> brings it down to 128 kbps for music or 64 kbps mono for talk.</p>
 <p>Only convert recordings you own or have permission to use.</p>`],
   'guides/shrink-video-for-email-or-whatsapp': ['Shrink a video for email or WhatsApp', `How to Shrink a Video to Send by Email or WhatsApp – ${NAME}`, `Make a phone video small enough to email or send in a chat app, free in your browser with no upload and no watermark.`, `
 <h1>How to shrink a video to send by email or WhatsApp</h1>
@@ -353,7 +372,7 @@ const pages = {
 <h2>Photos and artwork</h2>
 <ul><li><a href="/compress-photo-for-email/">Compress a promo photo for a booking email</a> (<a href="/guides/compress-press-kit-photo-for-email/">guide</a>)</li><li><a href="/resize-image-for-album-cover/">Album cover, 3000 × 3000</a></li><li><a href="/resize-image-for-bandcamp-album-art/">Bandcamp album art</a></li><li><a href="/resize-image-for-podcast-cover/">Podcast or audiobook cover</a> (<a href="/guides/podcast-and-audiobook-cover-size/">guide</a>)</li><li><a href="/resize-image-for-youtube-thumbnail/">YouTube thumbnail</a> and <a href="/resize-image-for-youtube-banner/">channel banner</a></li><li><a href="/resize-image-for-twitch-banner/">Twitch banner</a></li><li><a href="/resize-image-for-tiktok-cover/">TikTok video cover</a></li><li><a href="/resize-image-for-etsy-banner/">Etsy merch shop banner</a> (<a href="/guides/etsy-product-photo-size/">guide</a>)</li><li><a href="/resize-image-for-email-signature/">Email signature photo</a></li></ul>
 <h2>Audio</h2>
-<ul><li><a href="/m4a-to-mp3/">Voice memo (M4A) to MP3</a> (<a href="/guides/voice-memo-to-mp3/">guide</a>)</li><li><a href="/wav-to-mp3/">WAV mix to MP3</a></li><li><a href="/video-to-mp3/">Live-stream or gig video to MP3</a> (<a href="/guides/live-stream-video-to-mp3/">guide</a>)</li></ul>
+<ul><li><a href="/m4a-to-mp3/">Voice memo (M4A) to MP3</a> (<a href="/guides/voice-memo-to-mp3/">guide</a>)</li><li><a href="/wav-to-mp3/">WAV mix to MP3</a></li><li><a href="/video-to-mp3/">Live-stream or gig video to MP3</a> (<a href="/guides/live-stream-video-to-mp3/">guide</a>)</li><li><a href="/compress-mp3/">Shrink an MP3 to send or post</a></li></ul>
 <h2>Video</h2>
 <ul><li><a href="/compress-video/">Shrink a clip to send</a> (<a href="/guides/shrink-video-for-email-or-whatsapp/">guide</a>)</li><li><a href="/mov-to-mp4/">iPhone MOV to MP4</a></li><li><a href="/video-to-gif/">Clip to GIF</a> (<a href="/guides/make-a-gif-from-a-video/">guide</a>)</li></ul>
 <h2>Paperwork</h2>
@@ -406,6 +425,20 @@ ${contactLine}
 <p>Please do not send files you have processed. Our tools never upload them, so we cannot see or recover them.</p>`],
 };
 
+// Pages that exist in every language (the guides index always does).
+const TKEYS = Object.keys(pages).filter((k) => MODS.every((m) => GUIDES_IN.get(m.ui)[k]));
+// Point links to tools and translated pages at the same language's version.
+const localizeLinks = (html, L) => html.replace(/href="\/([a-z0-9\/-]+)\/"/g, (m, p) => (bySlug[p] ? `href="${toolPath(L, p)}"` : TKEYS.includes(p) ? `href="${pagePath(L, p)}"` : m));
+function guidesIndexBody(L, g) {
+  const list = TKEYS.filter((k) => k.startsWith('guides/')).map((k) => GUIDES_IN.get(L)[k]);
+  return `
+<h1>${esc(g.h1)}</h1>
+<p class="lead">${esc(g.lead)}</p>
+<ul>${list.map((x) => `<li><a href="${L.prefix}/${x.slug}/">${esc(x.title.replace(/ – .*$/, ''))}</a></li>`).join('')}</ul>
+<p>${localizeLinks(g.musicians, L)}</p>
+<p>${g.more}</p>`;
+}
+
 function write(rel, content) {
   const p = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(p), { recursive: true });
@@ -430,12 +463,21 @@ for (const L of OTHER) {
   for (const t of toolsIn(L)) write(`${L.prefix.slice(1)}/${t.slug}/index.html`, toolPage(t, L));
 }
 for (const [slug, [name, title, desc, body]] of Object.entries(pages)) {
-  write(`${slug}/index.html`, layout({ title, desc, pathname: `/${slug}/`, schema: howToSchema(slug, title, body), body: `<p class="crumbs"><a href="/">Home</a> › ${esc(name)}</p><div class="prose">${body}</div>` }));
+  const alts = TKEYS.includes(slug) ? altsFor((x) => pagePath(x, slug)) : null;
+  write(`${slug}/index.html`, layout({ title, desc, pathname: `/${slug}/`, alts, schema: howToSchema(slug, title, body), body: `<p class="crumbs"><a href="/">Home</a> › ${esc(name)}</p><div class="prose">${body}</div>` }));
+}
+for (const L of OTHER) {
+  for (const key of TKEYS) {
+    const g = GUIDES_IN.get(L)[key];
+    const body = key === 'guides' ? guidesIndexBody(L, g) : localizeLinks(g.body, L);
+    const p = pagePath(L, key);
+    write(`${p.slice(1)}index.html`, layout({ title: g.title, desc: g.desc, pathname: p, L, alts: altsFor((x) => pagePath(x, key)), schema: howToSchema(key, g.title, body, L), body: `<p class="crumbs"><a href="${L.prefix}/">${L.home}</a> › ${esc(g.name)}</p><div class="prose">${body}</div>` }));
+  }
 }
 write('404.html', layout({ title: `Page not found – ${NAME}`, desc: 'Page not found.', pathname: '/404/', noindex: true, body: `<h1>Page not found</h1><p class="lead">That page doesn’t exist. Pick a tool below.</p><div class="grid">${tools.slice(0, 12).map(tile).join('')}</div>` }));
 
 const urls = ['/', ...tools.map((t) => `/${t.slug}/`), ...Object.keys(pages).map((p) => `/${p}/`)];
-const pairs = [LANGS.map((x) => `${x.prefix}/`), ...tools.map((t) => LANGS.map((x) => toolPath(x, t.slug)))];
+const pairs = [LANGS.map((x) => `${x.prefix}/`), ...tools.map((t) => LANGS.map((x) => toolPath(x, t.slug))), ...TKEYS.map((k) => LANGS.map((x) => pagePath(x, k)))];
 const alt = (g) => LANGS.map((x, i) => `<xhtml:link rel="alternate" hreflang="${x.lang}" href="${SITE}${g[i]}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${g[0]}"/>`;
 const altFor = Object.fromEntries(pairs.flatMap((g) => g.map((u) => [u, alt(g)])));
 const allUrls = [...urls, ...pairs.flatMap((g) => g.slice(1))];

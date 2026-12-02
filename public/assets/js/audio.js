@@ -18,12 +18,26 @@ function floatTo16(f32) {
   return out;
 }
 
-async function toMp3(buf, kbps, onProgress) {
+// Averages every channel into one (for mono MP3s).
+export function downmix(chans) {
+  if (chans.length === 1) return chans[0];
+  const out = new Float32Array(chans[0].length);
+  for (const c of chans) for (let i = 0; i < out.length; i++) out[i] += c[i] / chans.length;
+  return out;
+}
+
+async function toMp3(buf, kbps, onProgress, mono = false) {
   await loadScript('/vendor/lamejs.iife.js');
-  const ch = Math.min(2, buf.numberOfChannels);
-  const enc = new window.lamejs.Mp3Encoder(ch, buf.sampleRate, kbps);
-  const L = floatTo16(buf.getChannelData(0));
-  const R = ch > 1 ? floatTo16(buf.getChannelData(1)) : null;
+  return encodeMp3(window.lamejs, buf, kbps, onProgress, mono);
+}
+
+// buf: anything with numberOfChannels, sampleRate and getChannelData(i) (an AudioBuffer in the browser).
+export async function encodeMp3(lame, buf, kbps, onProgress = () => {}, mono = false) {
+  const chans = [...Array(buf.numberOfChannels)].map((_, i) => buf.getChannelData(i));
+  const ch = mono ? 1 : Math.min(2, chans.length);
+  const enc = new lame.Mp3Encoder(ch, buf.sampleRate, kbps);
+  const L = floatTo16(mono ? downmix(chans) : chans[0]);
+  const R = ch > 1 ? floatTo16(chans[1]) : null;
   const parts = [];
   const step = 1152 * 40;
   for (let i = 0; i < L.length; i += step) {
@@ -56,7 +70,60 @@ function toWav(buf) {
   return new Blob([data], { type: 'audio/wav' });
 }
 
+// MP3 compressor: re-encode at a lower bitrate, optionally as mono.
+function initCompress(root) {
+  const ui = frame(root, {
+    accept: root.dataset.accept || 'audio/mpeg,.mp3,audio/*',
+    label: 'Choose MP3 files or drop them here',
+    hint: 'MP3, M4A, WAV and more. Batch is fine. Nothing is uploaded.',
+  });
+  const rate = select('bitrate', [['192', '192 kbps'], ['160', '160 kbps'], ['128', '128 kbps'], ['96', '96 kbps'], ['64', '64 kbps'], ['48', '48 kbps']], '128');
+  const chans = select('channels', [['stereo', 'Stereo'], ['mono', 'Mono (smaller file)']], 'stereo');
+  ui.opts.append(field('Bitrate', rate), field('Channels', chans));
+
+  const results = [];
+  const zipBtn = el('button', { class: 'btn ghost', type: 'button', disabled: true }, 'Download all (ZIP)');
+  zipBtn.addEventListener('click', () => zipAndDownload(results, 'mp3.zip'));
+  ui.actions.append(zipBtn);
+
+  ui.onFiles(async (files) => {
+    for (const file of files) {
+      const meta = el('span', { class: 'meta' }, 'Reading…');
+      const row = el('li', {}, el('span', { class: 'name' }, file.name), meta);
+      ui.list.prepend(row);
+      try {
+        const kbps = parseInt(rate.value, 10), mono = chans.value === 'mono';
+        const name = `${baseName(file.name)}-${kbps}k${mono ? '-mono' : ''}.mp3`;
+        let blob;
+        try {
+          const buf = await decodeAudio(file);
+          if (!buf.length) throw new Error('No audio track found');
+          meta.textContent = 'Converting…';
+          blob = await toMp3(buf, kbps, (p) => ui.setProgress(p), mono);
+        } catch (e) {
+          if (e.message === 'No audio track found') throw e;
+          // Browser can't decode it: fall back to ffmpeg.wasm
+          meta.textContent = 'Loading converter (first time only)…';
+          blob = await runFFmpeg(file, ['-vn', '-c:a', 'libmp3lame', '-b:a', kbps + 'k', ...(mono ? ['-ac', '1'] : [])], 'out.mp3', 'audio/mpeg', (p) => { ui.setProgress(p); meta.textContent = 'Converting…'; });
+        }
+        const small = /\.mp3$/i.test(file.name) && blob.size >= file.size;
+        const out = small ? { blob: file, name: file.name } : { blob, name };
+        const diff = 1 - out.blob.size / file.size;
+        meta.textContent = `${fmtBytes(file.size)} → ${fmtBytes(out.blob.size)}`;
+        meta.append(' ', el('span', { class: diff > 0.005 ? 'saved' : '' }, diff > 0.005 ? `−${Math.round(diff * 100)}%` : 'already small'));
+        row.append(downloadLink(out.blob, out.name));
+        results.push(out); zipBtn.disabled = results.length < 2;
+      } catch (e) {
+        meta.replaceWith(el('span', { class: 'meta bad' }, e.message || 'Failed'));
+      }
+      ui.setProgress(null);
+    }
+    ui.setStatus('Done.');
+  });
+}
+
 export function init(root) {
+  if (root.dataset.mode === 'compress') return initCompress(root);
   const ui = frame(root, {
     accept: root.dataset.accept || 'video/*,audio/*,.mkv,.mov,.m4a',
     label: 'Choose files or drop them here',

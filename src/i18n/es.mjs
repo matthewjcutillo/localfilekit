@@ -20,7 +20,7 @@ export const ui = {
   related: 'Herramientas relacionadas',
   noscript: 'Esta herramienta necesita JavaScript activado.',
   footer: 'Herramientas gratis que funcionan en tu navegador. Tus archivos nunca se suben.',
-  footNav: { about: 'Acerca de', privacy: 'Privacidad', terms: 'Términos', contact: 'Contacto' },
+  footNav: { about: 'Acerca de', privacy: 'Privacidad', terms: 'Términos', contact: 'Contacto', guides: 'Guías' },
   homeTitle: (name) => `${name} – Conversor y compresor de archivos gratis, sin subir nada`,
   homeDesc: 'Herramientas gratis para comprimir JPEG, convertir imágenes, pasar MP4 a MP3, comprimir video y unir o dividir PDF. Privado: tus archivos nunca salen de tu dispositivo.',
   homeH1: 'Herramientas de archivos gratis que funcionan en tu navegador',
@@ -126,6 +126,12 @@ export const ui = {
     'Choose PDFs or drop them here': 'Elige archivos PDF o suéltalos aquí',
     'Your files stay on your device. Nothing is uploaded.': 'Tus archivos se quedan en tu dispositivo. No se sube nada.',
     'This tool needs a modern browser (Chrome, Edge, Firefox or Safari).': 'Esta herramienta necesita un navegador moderno (Chrome, Edge, Firefox o Safari).',
+    'Choose MP3 files or drop them here': 'Elige archivos MP3 o suéltalos aquí',
+    'MP3, M4A, WAV and more. Batch is fine. Nothing is uploaded.': 'MP3, M4A, WAV y más. Puedes añadir varios a la vez. No se sube nada.',
+    'Bitrate': 'Bitrate',
+    'Channels': 'Canales',
+    'Stereo': 'Estéreo',
+    'Mono (smaller file)': 'Mono (archivo más pequeño)',
   },
   patterns: [
     ['^Converting… (\\d+)%$', 'Convirtiendo… $1%'],
@@ -627,6 +633,22 @@ const hand = {
       ['¿Se suben mis fotos?', local],
     ],
   },
+  'compress-mp3': {
+    slug: 'comprimir-mp3', name: 'Comprimir MP3', blurb: 'Baja el bitrate para reducir archivos MP3',
+    title: 'Comprimir MP3 – Reduce el tamaño de un MP3 gratis (de 320 a 128 kbps), sin subir nada',
+    desc: 'Haz tus MP3 más ligeros bajando el bitrate, por ejemplo de 320 a 128, 96 o 64 kbps, con opción mono para voz. Gratis, en tu navegador y sin subir archivos.',
+    h1: 'Comprimir archivos MP3',
+    lead: 'Reduce tus MP3 para correos, webs y pódcasts volviéndolos a codificar con un bitrate más bajo.',
+    intro: 'Una canción de 4 minutos a 320 kbps pesa unos 9,6 MB. A 128 kbps pesa unos 3,8 MB y sigue sonando bien en el celular y la laptop; a 64 kbps en mono, una grabación de voz baja a unos 1,9 MB. Cada archivo se vuelve a codificar en tu propio dispositivo.',
+    steps: ['Elige un bitrate. 128 kbps va bien para música; 96 o 64 kbps, para voz.', 'Elige Mono para notas de voz, charlas y pódcasts y el tamaño se reduce otra vez a la mitad.', 'Elige tus archivos MP3 o suéltalos en el recuadro.', 'Descarga cada MP3 más ligero o todos juntos en un ZIP.'],
+    faq: [
+      ['¿Cuánto más pequeño quedará mi MP3?', 'El tamaño depende del bitrate. De 320 a 128 kbps ahorras alrededor de un 60 %, y con 64 kbps en mono, alrededor de un 80 %. Si un archivo ya está en el bitrate elegido o por debajo, se conserva el original.'],
+      ['¿Qué bitrate elijo?', '128 kbps para música que vas a compartir o publicar, 96 kbps para música de fondo en una web y 64 kbps en mono para voz, notas de voz y pódcasts.'],
+      ['¿Sonará peor?', 'Cada paso hacia abajo quita algo de detalle. A 128 kbps suena bien para casi todo el mundo; por debajo de 96 kbps, los platillos y la reverberación suenan algo acuosos, algo que en la voz importa mucho menos.'],
+      ['¿Puedo comprimir otros formatos de audio?', 'Sí. M4A, WAV, OGG y FLAC también funcionan, según tu navegador, y salen como MP3.'],
+      ['¿Se suben mis archivos?', local],
+    ],
+  },
 };
 
 const gens = { img, audio, video, size, site };
@@ -640,4 +662,135 @@ export function translateTool(t) {
   }
   out.slug = slugify(out.slug);
   return out;
+}
+
+// Translated guides, keyed by the English page key. Links use English paths; build.mjs points them at the Spanish pages.
+export function guides(name) {
+  return {
+    guides: {
+      slug: 'guides', name: 'Guías', title: `Guías – ${name}`,
+      desc: `Guías prácticas para comprimir, convertir y unir archivos gratis con ${name}.`,
+      h1: 'Guías', lead: 'Respuestas cortas y prácticas para tareas de archivos del día a día, cada una con una herramienta gratuita que funciona en tu navegador.',
+      musicians: '¿Tocas en directo, haces streams o publicas música? Mira las <a href="/tools-for-musicians/">herramientas de archivos gratis para músicos</a>.',
+      more: 'Hay más guías <a href="/guides/" hreflang="en">en inglés</a>.',
+    },
+    'guides/compress-press-kit-photo-for-email': {
+      slug: 'guides/comprimir-foto-de-prensa-para-email', name: 'Comprimir una foto de prensa para email',
+      title: `Cómo comprimir una foto de prensa para enviarla por email (músicos, bandas, ponentes) – ${name}`,
+      desc: 'Reduce una foto promocional en alta resolución para que se adjunte a un correo de contratación sin rebotar y siga viéndose nítida en pantalla. Gratis, sin subir nada.',
+      body: `
+<h1>Cómo comprimir una foto de prensa para enviarla por email</h1>
+<p class="lead">Abre <a href="/compress-photo-for-email/">Comprimir fotos para email</a>, añade la foto y descarga la copia. Sale con unos 1600 px de ancho y unos cientos de KB: nítida en cualquier pantalla y ligera para cualquier bandeja de entrada.</p>
+<h2>Por qué las fotos promocionales grandes dan problemas</h2>
+<p>El archivo de un fotógrafo suele pesar entre 8 y 20 MB. Muchos servidores de correo limitan los adjuntos a unos 10 a 25 MB en total, y un correo pesado carga despacio en el celular, que es donde la mayoría de organizadores de eventos y encargados de salas lo leen primero.</p>
+<h2>Paso a paso</h2>
+<ol><li>Elige una foto fuerte. En un primer correo, una es mejor que cinco.</li><li>Abre <a href="/compress-photo-for-email/">Comprimir fotos para email</a> y añádela.</li><li>Descarga la copia más ligera y adjúntala, o colócala en el cuerpo del correo.</li><li>Guarda el original a tamaño completo para imprimir y para quien te lo pida.</li></ol>
+<h2>¿Necesitas un tamaño de archivo exacto?</h2>
+<p>Algunos formularios de contratación y directorios ponen un límite. Usa <a href="/compress-image-to-500kb/">500 KB</a>, <a href="/compress-image-to-200kb/">200 KB</a> o <a href="/compress-image-to-100kb/">100 KB</a>.</p>
+<h2>¿Una foto para la firma del correo?</h2>
+<p>Usa <a href="/resize-image-for-email-signature/">Redimensionar para firma de correo</a>, que fija el ancho en 300 px.</p>`,
+    },
+    'guides/voice-memo-to-mp3': {
+      slug: 'guides/nota-de-voz-a-mp3', name: 'Convertir una nota de voz en MP3',
+      title: `Cómo convertir una nota de voz (M4A) en MP3 – ${name}`,
+      desc: 'Convierte notas de voz del iPhone y grabaciones de Android de M4A a MP3 para que se reproduzcan y se suban en cualquier sitio. Gratis, en tu navegador, sin subir nada.',
+      body: `
+<h1>Cómo convertir una nota de voz en MP3</h1>
+<p class="lead">Abre <a href="/m4a-to-mp3/">M4A a MP3</a>, añade la grabación y descarga el MP3. Funciona en tu navegador, así que una idea de canción o una nota privada nunca sale de tu dispositivo.</p>
+<h2>Por qué convertirla</h2>
+<p>Las notas de voz del iPhone se guardan como M4A. Algunas webs, reproductores antiguos, radios de coche y apps de edición solo aceptan MP3. Además, el MP3 ocupa menos para enviarlo o compartirlo.</p>
+<h2>Paso a paso</h2>
+<ol><li>Comparte la nota desde la app Notas de Voz a Archivos, o envíala por AirDrop a tu computadora.</li><li>Abre <a href="/m4a-to-mp3/">M4A a MP3</a> y añade el archivo.</li><li>Elige 192 kbps para voz o 320 kbps para música.</li><li>Descarga el MP3.</li></ol>
+<h2>¿Grabaste un WAV?</h2>
+<p>Usa <a href="/wav-to-mp3/">WAV a MP3</a>. Para sacar el sonido de un video, usa <a href="/video-to-mp3/">Extraer audio de un video</a>.</p>
+<h2>¿El MP3 sigue pesando demasiado para enviarlo?</h2>
+<p>Usa <a href="/compress-mp3/">Comprimir MP3</a> y elige 64 kbps en mono. La voz se sigue oyendo clara con una fracción del tamaño.</p>`,
+    },
+    'guides/live-stream-video-to-mp3': {
+      slug: 'guides/audio-de-directo-a-mp3', name: 'Sacar el audio de un video de directo',
+      title: `Cómo sacar el audio de un video de directo en MP3 – ${name}`,
+      desc: 'Guarda el sonido de tu propio directo, video de un concierto o ensayo como MP3 para escucharlo, compartirlo o publicarlo. Gratis, privado y sin subir nada.',
+      body: `
+<h1>Cómo sacar el audio de un video de directo en MP3</h1>
+<p class="lead">Descarga la grabación de tu propio directo, abre <a href="/video-to-mp3/">Extraer audio de un video</a> (o <a href="/mp4-to-mp3/">MP4 a MP3</a>), añade el archivo y descarga el MP3.</p>
+<h2>Para qué sirve</h2>
+<ul><li>Volver a escuchar un set en el coche o dando un paseo.</li><li>Mandar una mezcla preliminar de una canción a un compañero de banda.</li><li>Publicar un clip de audio corto o un fragmento de pódcast de un stream de charla.</li></ul>
+<h2>Paso a paso</h2>
+<ol><li>Descarga la grabación de tu propio directo desde el panel de tu plataforma de streaming.</li><li>Abre <a href="/video-to-mp3/">Extraer audio de un video</a> y añade el archivo. Los directos largos tardan un rato, así que deja la pestaña abierta.</li><li>Elige 320 kbps para música o 128 kbps para charla.</li><li>Descarga el MP3.</li></ol>
+<h2>¿Solo necesitas una parte corta?</h2>
+<p>Recorta primero el video en el celular y convierte solo ese clip. Es mucho más rápido que convertir un directo de tres horas.</p>
+<h2>¿El MP3 pesa demasiado para compartirlo?</h2>
+<p>Un set largo a 320 kbps ocupa mucho enseguida. <a href="/compress-mp3/">Comprimir MP3</a> lo baja a 128 kbps para música o a 64 kbps en mono para charla.</p>
+<p>Convierte solo grabaciones que sean tuyas o que tengas permiso para usar.</p>`,
+    },
+    'guides/shrink-video-for-email-or-whatsapp': {
+      slug: 'guides/reducir-video-para-email-o-whatsapp', name: 'Reducir un video para email o WhatsApp',
+      title: `Cómo reducir un video para enviarlo por email o WhatsApp – ${name}`,
+      desc: 'Haz que un video del celular sea lo bastante ligero para enviarlo por correo o por una app de chat. Gratis en tu navegador, sin subir nada y sin marca de agua.',
+      body: `
+<h1>Cómo reducir un video para enviarlo por email o WhatsApp</h1>
+<p class="lead">Abre <a href="/compress-video/">Comprimir video</a>, añade el video y descarga el MP4 más ligero.</p>
+<h2>Los límites con los que te topas</h2>
+<p>Los adjuntos de Gmail llegan hasta 25 MB y los de Outlook, hasta 20 MB. Las apps de chat también reducen o rechazan los archivos grandes. Un video de un minuto grabado en 4K con el celular puede pesar varios cientos de MB.</p>
+<h2>Paso a paso</h2>
+<ol><li>Abre <a href="/compress-video/">Comprimir video</a> y añade el archivo.</li><li>Deja la pestaña abierta mientras trabaja. Tarda más o menos lo que dura el video.</li><li>Descarga el MP4 y comprueba su tamaño.</li><li>¿Sigue siendo demasiado grande? Vuelve a pasarlo o recorta antes el video en el celular.</li></ol>
+<h2>¿Un video de iPhone que no se reproduce en el PC?</h2>
+<p>Conviértelo primero con <a href="/mov-to-mp4/">MOV a MP4</a>.</p>`,
+    },
+    'guides/make-a-gif-from-a-video': {
+      slug: 'guides/crear-gif-desde-video', name: 'Crear un GIF a partir de un video',
+      title: `Cómo crear un GIF a partir de un clip de video – ${name}`,
+      desc: 'Convierte un clip de video corto en un GIF animado para una web, un correo o un chat. Gratis en tu navegador, sin subir nada y sin marca de agua.',
+      body: `
+<h1>Cómo crear un GIF a partir de un clip de video</h1>
+<p class="lead">Abre <a href="/video-to-gif/">Video a GIF</a>, añade un clip corto y descarga el GIF.</p>
+<h2>Que sea corto</h2>
+<p>Los GIF crecen muy rápido. Entre dos y seis segundos es lo ideal para una reacción, un producto girando o un punteo de guitarra.</p>
+<h2>Paso a paso</h2>
+<ol><li>Recorta en el celular el momento que quieres o elige un clip corto.</li><li>Abre <a href="/video-to-gif/">Video a GIF</a> (<a href="/mp4-to-gif/">MP4 a GIF</a> para archivos MP4) y añádelo.</li><li>Descarga el GIF.</li></ol>
+<h2>¿El GIF pesa demasiado?</h2>
+<p>Usa un clip más corto o un video más pequeño. Para redes sociales, un MP4 corto suele verse mejor que un GIF y ocupa menos; ahí ayuda <a href="/compress-video/">Comprimir video</a>.</p>`,
+    },
+    'guides/etsy-product-photo-size': {
+      slug: 'guides/tamano-de-fotos-para-etsy', name: 'Tamaño de fotos de producto para Etsy',
+      title: `Tamaños de fotos de producto y banner para Etsy – ${name}`,
+      desc: 'Los tamaños de foto que se ven nítidos en los anuncios, miniaturas y banners de tienda de Etsy, con una herramienta gratuita para redimensionar y comprimir cada uno.',
+      body: `
+<h1>Tamaños de fotos de producto y banner para Etsy</h1>
+<p class="lead">Usa fotos de al menos 2000 px en el lado más corto para los anuncios y un banner de 3360 × 840 para la tienda. Las herramientas de abajo funcionan en tu navegador.</p>
+<table><thead><tr><th>Imagen</th><th>Tamaño</th><th>Herramienta</th></tr></thead><tbody><tr><td>Foto del anuncio</td><td>2000 px o más en el lado más corto (4:3 es lo que mejor se ve)</td><td><a href="/resize-image/">Redimensionar imagen</a></td></tr><tr><td>Foto de producto cuadrada</td><td>2048 × 2048</td><td><a href="/resize-image-for-shopify-product-image/">Redimensionar</a></td></tr><tr><td>Banner grande de la tienda</td><td>3360 × 840</td><td><a href="/resize-image-for-etsy-banner/">Redimensionar</a></td></tr><tr><td>Peso de la foto del anuncio</td><td>que sea ligera, por debajo de 1 MB aprox.</td><td><a href="/compress-image-to-1mb/">Comprimir a 1 MB</a></td></tr></tbody></table>
+<h2>Consejos que venden</h2>
+<ul><li>Deja el producto en el centro. Etsy recorta las miniaturas en cuadrado en las búsquedas.</li><li>Usa luz natural y un fondo liso en la primera foto, y después enseña el artículo en uso.</li><li>Para mockups de ropa, muestra una foto en plano y otra puesta.</li></ul>
+<p>Más tamaños: <a href="/guides/social-media-image-sizes/" hreflang="en">tamaños de imagen para redes sociales</a> (en inglés).</p>`,
+    },
+    'guides/podcast-and-audiobook-cover-size': {
+      slug: 'guides/tamano-de-portada-de-podcast-y-audiolibro', name: 'Tamaño de portada de pódcast y audiolibro',
+      title: `Tamaño de portada para pódcast y audiolibro (3000 × 3000) – ${name}`,
+      desc: 'Los tamaños de portada cuadrada que piden Spotify, Apple Podcasts y las tiendas de audiolibros, con una herramienta gratuita para redimensionar y comprimir en tu navegador.',
+      body: `
+<h1>Tamaño de portada para pódcast y audiolibro</h1>
+<p class="lead">Haz tu portada cuadrada de 3000 × 3000 píxeles. Abre <a href="/resize-image-for-podcast-cover/">Redimensionar para portada de pódcast</a>, añade tu diseño y descárgalo.</p>
+<table><thead><tr><th>Dónde</th><th>Tamaño</th></tr></thead><tbody><tr><td>Apple Podcasts</td><td>de 1400 × 1400 a 3000 × 3000, cuadrada, JPG o PNG</td></tr><tr><td>Pódcasts de Spotify</td><td>cuadrada, alta resolución (3000 × 3000 es lo seguro)</td></tr><tr><td>Tiendas de audiolibros</td><td>cuadrada; 3000 × 3000 sirve para la mayoría</td></tr><tr><td>Portada de álbum para distribuidoras de música</td><td>3000 × 3000 (<a href="/resize-image-for-album-cover/">Redimensionar</a>)</td></tr></tbody></table>
+<h2>Diseña para una miniatura diminuta</h2>
+<ul><li>Casi todo el mundo ve tu portada en tamaño miniatura, así que usa palabras grandes y una imagen clara.</li><li>Aleja el texto de los bordes.</li><li>Si una tienda rechaza el peso del archivo, usa <a href="/compress-image-to-2mb/">Comprimir imagen a 2 MB</a>.</li></ul>`,
+    },
+    'tools-for-musicians': {
+      slug: 'herramientas-para-musicos', name: 'Herramientas gratis para músicos',
+      title: `Herramientas de archivos gratis para músicos y artistas – ${name}`,
+      desc: 'Herramientas gratuitas y privadas en el navegador para los archivos de un músico en activo: fotos promocionales, portadas, notas de voz, audio de directos, clips de video y setlists en PDF.',
+      body: `
+<h1>Herramientas de archivos gratis para músicos</h1>
+<p class="lead">${name} lo creó un músico en activo. Estas son las herramientas para las tareas de archivos de cada día al tocar en directo, hacer streams y publicar música. No se sube nada.</p>
+<h2>Fotos y arte</h2>
+<ul><li><a href="/compress-photo-for-email/">Comprimir una foto promocional para un correo de contratación</a> (<a href="/guides/compress-press-kit-photo-for-email/">guía</a>)</li><li><a href="/resize-image-for-album-cover/">Portada de álbum, 3000 × 3000</a></li><li><a href="/resize-image-for-bandcamp-album-art/">Portada para Bandcamp</a></li><li><a href="/resize-image-for-podcast-cover/">Portada de pódcast o audiolibro</a> (<a href="/guides/podcast-and-audiobook-cover-size/">guía</a>)</li><li><a href="/resize-image-for-youtube-thumbnail/">Miniatura de YouTube</a> y <a href="/resize-image-for-youtube-banner/">banner del canal</a></li><li><a href="/resize-image-for-twitch-banner/">Banner de Twitch</a></li><li><a href="/resize-image-for-tiktok-cover/">Portada de video de TikTok</a></li><li><a href="/resize-image-for-etsy-banner/">Banner de la tienda de merch en Etsy</a> (<a href="/guides/etsy-product-photo-size/">guía</a>)</li><li><a href="/resize-image-for-email-signature/">Foto para la firma del correo</a></li></ul>
+<h2>Audio</h2>
+<ul><li><a href="/m4a-to-mp3/">Nota de voz (M4A) a MP3</a> (<a href="/guides/voice-memo-to-mp3/">guía</a>)</li><li><a href="/wav-to-mp3/">Mezcla WAV a MP3</a></li><li><a href="/video-to-mp3/">Video de directo o concierto a MP3</a> (<a href="/guides/live-stream-video-to-mp3/">guía</a>)</li><li><a href="/compress-mp3/">Reducir un MP3 para enviarlo o publicarlo</a></li></ul>
+<h2>Video</h2>
+<ul><li><a href="/compress-video/">Reducir un clip para enviarlo</a> (<a href="/guides/shrink-video-for-email-or-whatsapp/">guía</a>)</li><li><a href="/mov-to-mp4/">MOV de iPhone a MP4</a></li><li><a href="/video-to-gif/">Clip a GIF</a> (<a href="/guides/make-a-gif-from-a-video/">guía</a>)</li></ul>
+<h2>Papeleo</h2>
+<ul><li><a href="/jpg-to-pdf/">Fotos del setlist o del contrato en un solo PDF</a></li><li><a href="/merge-pdf/">Unir rider, plano de escenario y factura</a></li></ul>
+<h2>Hecho por</h2>
+<p><a href="https://www.mattcutillo.com/">Matthew Cutillo</a>, músico de Long Island. <a href="https://www.youtube.com/@matthewcutillo/streams">Directos en YouTube</a> · <a href="https://mattcutillo.bandcamp.com">Bandcamp</a> · <a href="https://blueprint.mattcutillo.com/">Double Platinum Blueprint para artistas</a> · <a href="https://www.etsy.com/shop/MattCeeWorld">MattCeeWorld en Etsy</a></p>`,
+    },
+  };
 }

@@ -25,7 +25,7 @@ export const ui = {
   related: 'Kapcsolódó eszközök',
   noscript: 'Ehhez az eszközhöz engedélyezni kell a JavaScriptet.',
   footer: 'Ingyenes fájleszközök, amelyek a böngésződben futnak. A fájlok sosem töltődnek fel.',
-  footNav: { about: 'Rólunk', privacy: 'Adatvédelem', terms: 'Felhasználási feltételek', contact: 'Kapcsolat' },
+  footNav: { about: 'Rólunk', privacy: 'Adatvédelem', terms: 'Felhasználási feltételek', contact: 'Kapcsolat', guides: 'Útmutatók' },
   homeTitle: (name) => `${name} – Ingyenes fájlkonvertáló és -tömörítő, feltöltés nélkül`,
   homeDesc: 'Ingyenes online eszközök JPEG-tömörítéshez, képek átalakításához, MP4 → MP3 konvertáláshoz, videótömörítéshez, valamint PDF-ek egyesítéséhez és szétválasztásához. Privát: a fájljaid nem hagyják el a készülékedet.',
   homeH1: 'Ingyenes fájleszközök, amelyek a böngésződben futnak',
@@ -131,6 +131,12 @@ export const ui = {
     'Choose PDFs or drop them here': 'Válassz PDF-eket, vagy húzd ide őket',
     'Your files stay on your device. Nothing is uploaded.': 'A fájljaid a készülékeden maradnak. Semmi sem töltődik fel.',
     'This tool needs a modern browser (Chrome, Edge, Firefox or Safari).': 'Ehhez az eszközhöz modern böngésző kell (Chrome, Edge, Firefox vagy Safari).',
+    'Choose MP3 files or drop them here': 'Válassz MP3-fájlokat, vagy húzd ide őket',
+    'MP3, M4A, WAV and more. Batch is fine. Nothing is uploaded.': 'MP3, M4A, WAV és más formátumok. Egyszerre több is mehet. Semmi sem töltődik fel.',
+    'Bitrate': 'Bitráta',
+    'Channels': 'Csatornák',
+    'Stereo': 'Sztereó',
+    'Mono (smaller file)': 'Mono (kisebb fájl)',
   },
   patterns: [
     ['^Converting… (\\d+)%$', 'Átalakítás… $1%'],
@@ -633,6 +639,22 @@ const hand = {
       ['Feltöltődnek a fotóim?', local],
     ],
   },
+  'compress-mp3': {
+    slug: 'mp3-tomorites', name: 'MP3 tömörítése', blurb: 'Kisebb MP3-fájlok alacsonyabb bitrátával',
+    title: 'MP3 tömörítése – MP3-fájlméret csökkentése ingyen (320-ról 128 kbps-ra), feltöltés nélkül',
+    desc: 'Tedd kisebbé az MP3-fájlokat a bitráta csökkentésével, például 320-ról 128, 96 vagy 64 kbps-ra, beszédhez mono opcióval. Ingyenes, a böngésződben fut, feltöltés nélkül.',
+    h1: 'MP3-fájlok tömörítése',
+    lead: 'Kicsinyítsd le az MP3-akat e-mailhez, weboldalhoz és podcasthoz úgy, hogy alacsonyabb bitrátával újrakódolod őket.',
+    intro: 'Egy 4 perces dal 320 kbps-on nagyjából 9,6 MB. 128 kbps-on kb. 3,8 MB, és telefonon, laptopon még mindig jól szól; 64 kbps-os monóban egy beszédfelvétel kb. 1,9 MB-ra zsugorodik. Minden fájl a saját eszközödön kódolódik újra.',
+    steps: ['Válassz bitrátát. Zenéhez a 128 kbps, beszédhez a 96 vagy 64 kbps illik.', 'Hangjegyzethez, előadáshoz és podcasthoz válaszd a Mono beállítást, így a méret újra a felére csökken.', 'Válaszd ki az MP3-fájlokat, vagy húzd őket a mezőbe.', 'Töltsd le egyenként a kisebb MP3-akat, vagy mindet egyben ZIP-ben.'],
+    faq: [
+      ['Mennyivel lesz kisebb az MP3-am?', 'A méret a bitrátát követi. 320-ról 128 kbps-ra kb. 60%-ot spórolsz, 64 kbps-os monóval kb. 80%-ot. Ha egy fájl már eleve a választott bitrátán vagy alatta van, az eredeti marad meg.'],
+      ['Melyik bitrátát válasszam?', '128 kbps-ot a megosztott vagy posztolt zenéhez, 96 kbps-ot a weboldalak háttérzenéjéhez, és 64 kbps-os monót beszédhez, hangjegyzethez és podcasthoz.'],
+      ['Rosszabbul fog szólni?', 'Minden lépés lefelé elvesz egy kis részletet. A 128 kbps a legtöbb hallgatónak jól szól; 96 kbps alatt a cintányérok és a zengetés kissé vizenyőssé válnak, ami beszédnél sokkal kevésbé számít.'],
+      ['Más hangformátumot is tömöríthetek?', 'Igen. Az M4A, WAV, OGG és FLAC is működik a böngésződtől függően, és MP3-ként kapod vissza.'],
+      ['Feltöltődnek a fájljaim?', local],
+    ],
+  },
 };
 
 const gens = { img, audio, video, size, site };
@@ -646,4 +668,135 @@ export function translateTool(t) {
   }
   out.slug = slugify(out.slug);
   return out;
+}
+
+// Translated guides, keyed by the English page key. Links use English paths; build.mjs points them at the Hungarian pages.
+export function guides(name) {
+  return {
+    guides: {
+      slug: 'guides', name: 'Útmutatók', title: `Útmutatók – ${name}`,
+      desc: `Gyakorlati útmutatók fájlok ingyenes tömörítéséhez, átalakításához és egyesítéséhez a ${name} segítségével.`,
+      h1: 'Útmutatók', lead: 'Rövid, gyakorlati válaszok a mindennapi fájlos feladatokra, mindegyikhez egy ingyenes eszközzel, amely a böngésződben fut.',
+      musicians: 'Koncertezel, streamelsz vagy zenét adsz ki? Nézd meg az <a href="/tools-for-musicians/">ingyenes fájleszközöket zenészeknek</a>.',
+      more: 'További útmutatók <a href="/guides/" hreflang="en">angolul</a>.',
+    },
+    'guides/compress-press-kit-photo-for-email': {
+      slug: 'guides/sajtofoto-tomoritese-emailhez', name: 'Sajtófotó tömörítése e-mailhez',
+      title: `Hogyan tömöríts egy sajtófotót e-mailhez (zenészek, zenekarok, előadók) – ${name}`,
+      desc: 'Kicsinyíts le egy nagy felbontású promófotót, hogy visszapattanás nélkül csatolható legyen egy foglalási e-mailhez, és a képernyőn mégis éles maradjon. Ingyenes, feltöltés nélkül.',
+      body: `
+<h1>Hogyan tömöríts egy sajtófotót e-mailhez</h1>
+<p class="lead">Nyisd meg a <a href="/compress-photo-for-email/">Fotók tömörítése e-mailhez</a> eszközt, add hozzá a fotót, és töltsd le a másolatot. Nagyjából 1600 px széles és néhány száz KB lesz: éles bármilyen kijelzőn, és elég könnyű bármelyik postafiókhoz.</p>
+<h2>Miért okoznak gondot a nagy promófotók?</h2>
+<p>Egy fotós által küldött fájl gyakran 8–20 MB. Sok levelezőszerver összesen kb. 10–25 MB-ban korlátozza a mellékleteket, a nehéz e-mail pedig lassan tölt be telefonon, márpedig a legtöbb rendezvényszervező és helyszínvezető ott olvassa el először.</p>
+<h2>Lépésről lépésre</h2>
+<ol><li>Válassz egy erős fotót. Az első e-mailben egy jobb, mint öt.</li><li>Nyisd meg a <a href="/compress-photo-for-email/">Fotók tömörítése e-mailhez</a> eszközt, és add hozzá a fotót.</li><li>Töltsd le a kisebb másolatot, és csatold, vagy illeszd be az e-mail szövegébe.</li><li>A teljes méretű eredetit tartsd meg nyomtatáshoz és azoknak, akik elkérik.</li></ol>
+<h2>Pontos fájlméret kell?</h2>
+<p>Egyes foglalási űrlapok és katalógusok korlátot szabnak. Használd az <a href="/compress-image-to-500kb/">500 KB-os</a>, a <a href="/compress-image-to-200kb/">200 KB-os</a> vagy a <a href="/compress-image-to-100kb/">100 KB-os</a> eszközt.</p>
+<h2>Fotó az e-mail-aláíráshoz?</h2>
+<p>Használd a <a href="/resize-image-for-email-signature/">Kép átméretezése e-mail-aláíráshoz</a> eszközt, amely 300 px-re állítja a szélességet.</p>`,
+    },
+    'guides/voice-memo-to-mp3': {
+      slug: 'guides/hangjegyzet-mp3-ba', name: 'Hangjegyzet átalakítása MP3-má',
+      title: `Hogyan alakíts át egy hangjegyzetet (M4A) MP3-má – ${name}`,
+      desc: 'Alakítsd át az iPhone-os hangjegyzeteket és az androidos felvételeket M4A-ból MP3-má, hogy bárhol lejátszhatók és feltölthetők legyenek. Ingyenes, a böngésződben, feltöltés nélkül.',
+      body: `
+<h1>Hogyan alakíts át egy hangjegyzetet MP3-má</h1>
+<p class="lead">Nyisd meg az <a href="/m4a-to-mp3/">M4A → MP3</a> eszközt, add hozzá a felvételt, és töltsd le az MP3-at. A böngésződben fut, így egy dalötlet vagy egy személyes jegyzet sosem hagyja el az eszközödet.</p>
+<h2>Miért érdemes átalakítani?</h2>
+<p>Az iPhone hangjegyzetei M4A-ként mentődnek. Egyes weboldalak, régebbi lejátszók, autórádiók és vágóprogramok csak MP3-at fogadnak el. Az MP3 ráadásul kisebb fájl, könnyebb e-mailben elküldeni vagy megosztani.</p>
+<h2>Lépésről lépésre</h2>
+<ol><li>A Diktafon appból oszd meg a jegyzetet a Fájlok appba, vagy küldd át AirDroppal a számítógépedre.</li><li>Nyisd meg az <a href="/m4a-to-mp3/">M4A → MP3</a> eszközt, és add hozzá a fájlt.</li><li>Beszédhez válaszd a 192 kbps-ot, zenéhez a 320 kbps-ot.</li><li>Töltsd le az MP3-at.</li></ol>
+<h2>WAV-ot vettél fel?</h2>
+<p>Használd a <a href="/wav-to-mp3/">WAV → MP3</a> eszközt. Ha videóból kell a hang, használd a <a href="/video-to-mp3/">Hang kinyerése videóból</a> eszközt.</p>
+<h2>Még mindig túl nagy az MP3 a küldéshez?</h2>
+<p>Használd az <a href="/compress-mp3/">MP3 tömörítése</a> eszközt, és válaszd a 64 kbps-os monót. A beszéd így is tisztán szól, a méret töredékén.</p>`,
+    },
+    'guides/live-stream-video-to-mp3': {
+      slug: 'guides/elo-adas-hangja-mp3-ba', name: 'Hang kinyerése élő adás videójából',
+      title: `Hogyan nyerd ki egy élő adás videójának hangját MP3-ként – ${name}`,
+      desc: 'Mentsd el a saját élő adásod, koncertvideód vagy próbafelvételed hangját MP3-ként, hogy visszahallgasd, megoszd vagy posztold. Ingyenes, privát, feltöltés nélkül.',
+      body: `
+<h1>Hogyan nyerd ki egy élő adás videójának hangját MP3-ként</h1>
+<p class="lead">Töltsd le a saját adásod felvételét, nyisd meg a <a href="/video-to-mp3/">Hang kinyerése videóból</a> (vagy az <a href="/mp4-to-mp3/">MP4 → MP3</a>) eszközt, add hozzá a fájlt, és töltsd le az MP3-at.</p>
+<h2>Mire jó?</h2>
+<ul><li>Egy szett visszahallgatására autóban vagy séta közben.</li><li>Egy dal nyers keverékének elküldésére egy zenekartársnak.</li><li>Egy rövid hangklip vagy podcastrészlet posztolására egy beszélgetős adásból.</li></ul>
+<h2>Lépésről lépésre</h2>
+<ol><li>Töltsd le a saját adásod felvételét a streamingfelületed vezérlőpultjáról.</li><li>Nyisd meg a <a href="/video-to-mp3/">Hang kinyerése videóból</a> eszközt, és add hozzá a fájlt. A hosszú adások eltartanak egy ideig, ezért hagyd nyitva a lapot.</li><li>Zenéhez válaszd a 320 kbps-ot, beszédhez a 128 kbps-ot.</li><li>Töltsd le az MP3-at.</li></ol>
+<h2>Csak egy rövid rész kell?</h2>
+<p>Előbb vágd meg a videót a telefonodon, és csak azt a klipet alakítsd át. Ez sokkal gyorsabb, mint egy háromórás adást átalakítani.</p>
+<h2>Túl nagy az MP3 a megosztáshoz?</h2>
+<p>Egy hosszú szett 320 kbps-on gyorsan hízik. Az <a href="/compress-mp3/">MP3 tömörítése</a> eszköz lehozza 128 kbps-ra zenéhez, vagy 64 kbps-os monóra beszédhez.</p>
+<p>Csak olyan felvételt alakíts át, amely a tiéd, vagy amelyhez engedélyed van.</p>`,
+    },
+    'guides/shrink-video-for-email-or-whatsapp': {
+      slug: 'guides/video-kicsinyitese-emailhez-vagy-whatsapphoz', name: 'Videó kicsinyítése e-mailhez vagy WhatsApphoz',
+      title: `Hogyan kicsinyíts le egy videót e-mailhez vagy WhatsApphoz – ${name}`,
+      desc: 'Tedd elég kicsivé a telefonos videót ahhoz, hogy e-mailben vagy csevegőappban elküldhesd. Ingyenes, a böngésződben, feltöltés és vízjel nélkül.',
+      body: `
+<h1>Hogyan kicsinyíts le egy videót e-mailhez vagy WhatsApphoz</h1>
+<p class="lead">Nyisd meg a <a href="/compress-video/">Videó tömörítése</a> eszközt, add hozzá a videót, és töltsd le a kisebb MP4-et.</p>
+<h2>A korlátok, amelyekbe beleütközöl</h2>
+<p>A Gmail mellékletei 25 MB-nál, az Outlookéi 20 MB-nál állnak meg. A csevegőappok is lekicsinyítik vagy visszautasítják a nagy fájlokat. Egy egyperces, 4K-s telefonos videó több száz MB is lehet.</p>
+<h2>Lépésről lépésre</h2>
+<ol><li>Nyisd meg a <a href="/compress-video/">Videó tömörítése</a> eszközt, és add hozzá a fájlt.</li><li>Hagyd nyitva a lapot, amíg dolgozik. Nagyjából annyi ideig tart, amilyen hosszú a videó.</li><li>Töltsd le az MP4-et, és nézd meg a méretét.</li><li>Még mindig túl nagy? Futtasd le újra, vagy előbb vágd rövidebbre a videót a telefonodon.</li></ol>
+<h2>iPhone-os videó, amely nem indul el a PC-n?</h2>
+<p>Előbb alakítsd át a <a href="/mov-to-mp4/">MOV → MP4</a> eszközzel.</p>`,
+    },
+    'guides/make-a-gif-from-a-video': {
+      slug: 'guides/gif-keszitese-videobol', name: 'GIF készítése videóból',
+      title: `Hogyan készíts GIF-et egy videóklipből – ${name}`,
+      desc: 'Készíts egy rövid videóklipből animált GIF-et weboldalhoz, e-mailhez vagy csevegéshez. Ingyenes, a böngésződben, feltöltés és vízjel nélkül.',
+      body: `
+<h1>Hogyan készíts GIF-et egy videóklipből</h1>
+<p class="lead">Nyisd meg a <a href="/video-to-gif/">Videó → GIF</a> eszközt, adj hozzá egy rövid klipet, és töltsd le a GIF-et.</p>
+<h2>Legyen rövid</h2>
+<p>A GIF-ek gyorsan nagyra nőnek. Két-hat másodperc az ideális egy reakcióhoz, egy forgó termékhez vagy egy gitárfutamhoz.</p>
+<h2>Lépésről lépésre</h2>
+<ol><li>Vágd ki a telefonodon a kívánt pillanatot, vagy válassz egy rövid klipet.</li><li>Nyisd meg a <a href="/video-to-gif/">Videó → GIF</a> eszközt (MP4-fájlokhoz az <a href="/mp4-to-gif/">MP4 → GIF</a> eszközt), és add hozzá.</li><li>Töltsd le a GIF-et.</li></ol>
+<h2>Túl nagy a GIF?</h2>
+<p>Használj rövidebb klipet vagy kisebb videót. Közösségi posztokhoz egy rövid MP4 gyakran jobban néz ki, mint egy GIF, és kisebb is; ebben a <a href="/compress-video/">Videó tömörítése</a> segít.</p>`,
+    },
+    'guides/etsy-product-photo-size': {
+      slug: 'guides/etsy-termekfoto-meret', name: 'Etsy-termékfotók mérete',
+      title: `Etsy-termékfotók és -bannerek mérete – ${name}`,
+      desc: 'Azok a fotóméretek, amelyek élesen mutatnak az Etsy-hirdetésekben, bélyegképeken és üzletbannereken, mindegyikhez ingyenes átméretező és tömörítő eszközzel.',
+      body: `
+<h1>Etsy-termékfotók és -bannerek mérete</h1>
+<p class="lead">A hirdetésekhez a rövidebbik oldalon legalább 2000 px-es fotókat, az üzlethez 3360 × 840-es bannert használj. Az alábbi eszközök a böngésződben futnak.</p>
+<table><thead><tr><th>Kép</th><th>Méret</th><th>Eszköz</th></tr></thead><tbody><tr><td>Hirdetésfotó</td><td>legalább 2000 px a rövidebbik oldalon (a 4:3 mutat a legjobban)</td><td><a href="/resize-image/">Kép átméretezése</a></td></tr><tr><td>Négyzetes termékfotó</td><td>2048 × 2048</td><td><a href="/resize-image-for-shopify-product-image/">Átméretezés</a></td></tr><tr><td>Nagy üzletbanner</td><td>3360 × 840</td><td><a href="/resize-image-for-etsy-banner/">Átméretezés</a></td></tr><tr><td>Hirdetésfotó fájlmérete</td><td>maradjon könnyű, nagyjából 1 MB alatt</td><td><a href="/compress-image-to-1mb/">Tömörítés 1 MB-ra</a></td></tr></tbody></table>
+<h2>Tippek, amelyek eladnak</h2>
+<ul><li>A termék legyen középen. Az Etsy a keresőben négyzetesre vágja a bélyegképeket.</li><li>Az első fotóhoz használj nappali fényt és egyszerű hátteret, utána mutasd a terméket használat közben.</li><li>Ruházati mockupoknál mutass egy kiterítve és egy viselve fotózott képet.</li></ul>
+<p>További méretek: <a href="/guides/social-media-image-sizes/" hreflang="en">képméretek közösségi médiához</a> (angolul).</p>`,
+    },
+    'guides/podcast-and-audiobook-cover-size': {
+      slug: 'guides/podcast-es-hangoskonyv-borito-merete', name: 'Podcast- és hangoskönyv-borító mérete',
+      title: `Podcast- és hangoskönyv-borító mérete (3000 × 3000) – ${name}`,
+      desc: 'A négyzetes borítóméretek, amelyeket a Spotify, az Apple Podcasts és a hangoskönyv-áruházak várnak, egy ingyenes, böngészőben futó átméretező és tömörítő eszközzel.',
+      body: `
+<h1>Podcast- és hangoskönyv-borító mérete</h1>
+<p class="lead">A borítód legyen 3000 × 3000 pixeles négyzet. Nyisd meg a <a href="/resize-image-for-podcast-cover/">Kép átméretezése podcastborítóhoz</a> eszközt, add hozzá a grafikát, és töltsd le.</p>
+<table><thead><tr><th>Hol</th><th>Méret</th></tr></thead><tbody><tr><td>Apple Podcasts</td><td>1400 × 1400-tól 3000 × 3000-ig, négyzetes, JPG vagy PNG</td></tr><tr><td>Spotify-podcastok</td><td>négyzetes, nagy felbontású (a 3000 × 3000 biztos választás)</td></tr><tr><td>Hangoskönyv-áruházak</td><td>négyzetes; a 3000 × 3000 a legtöbb áruháznak megfelel</td></tr><tr><td>Albumborító zenei terjesztőknek</td><td>3000 × 3000 (<a href="/resize-image-for-album-cover/">Átméretezés</a>)</td></tr></tbody></table>
+<h2>Tervezz apró csempére</h2>
+<ul><li>A legtöbben bélyegképméretben látják a borítódat, ezért használj nagy betűket és egyetlen, jól látható képet.</li><li>A szöveget tartsd távol a szélektől.</li><li>Ha egy áruház visszautasítja a fájlméretet, használd a <a href="/compress-image-to-2mb/">Kép tömörítése 2 MB-ra</a> eszközt.</li></ul>`,
+    },
+    'tools-for-musicians': {
+      slug: 'eszkozok-zeneszeknek', name: 'Ingyenes eszközök zenészeknek',
+      title: `Ingyenes fájleszközök zenészeknek és előadóknak – ${name}`,
+      desc: 'Ingyenes, privát böngészős eszközök a fájlokhoz, amelyekkel egy aktív zenész dolgozik: promófotók, albumborítók, hangjegyzetek, élő adások hangja, videóklipek és PDF-es dallisták.',
+      body: `
+<h1>Ingyenes fájleszközök zenészeknek</h1>
+<p class="lead">A ${name} oldalt egy aktív zenész készítette. Ezek az eszközök lefedik a koncertezés, a streamelés és a zenekiadás mindennapi fájlos feladatait. Semmi sem töltődik fel.</p>
+<h2>Fotók és grafika</h2>
+<ul><li><a href="/compress-photo-for-email/">Promófotó tömörítése foglalási e-mailhez</a> (<a href="/guides/compress-press-kit-photo-for-email/">útmutató</a>)</li><li><a href="/resize-image-for-album-cover/">Albumborító, 3000 × 3000</a></li><li><a href="/resize-image-for-bandcamp-album-art/">Bandcamp-albumborító</a></li><li><a href="/resize-image-for-podcast-cover/">Podcast- vagy hangoskönyv-borító</a> (<a href="/guides/podcast-and-audiobook-cover-size/">útmutató</a>)</li><li><a href="/resize-image-for-youtube-thumbnail/">YouTube-bélyegkép</a> és <a href="/resize-image-for-youtube-banner/">csatornabanner</a></li><li><a href="/resize-image-for-twitch-banner/">Twitch-banner</a></li><li><a href="/resize-image-for-tiktok-cover/">TikTok-videóborító</a></li><li><a href="/resize-image-for-etsy-banner/">Etsy-banner a merch-üzlethez</a> (<a href="/guides/etsy-product-photo-size/">útmutató</a>)</li><li><a href="/resize-image-for-email-signature/">Fotó az e-mail-aláíráshoz</a></li></ul>
+<h2>Hang</h2>
+<ul><li><a href="/m4a-to-mp3/">Hangjegyzet (M4A) → MP3</a> (<a href="/guides/voice-memo-to-mp3/">útmutató</a>)</li><li><a href="/wav-to-mp3/">WAV-keverék → MP3</a></li><li><a href="/video-to-mp3/">Élő adás vagy koncertvideó → MP3</a> (<a href="/guides/live-stream-video-to-mp3/">útmutató</a>)</li><li><a href="/compress-mp3/">MP3 kicsinyítése küldéshez vagy posztoláshoz</a></li></ul>
+<h2>Videó</h2>
+<ul><li><a href="/compress-video/">Klip kicsinyítése küldéshez</a> (<a href="/guides/shrink-video-for-email-or-whatsapp/">útmutató</a>)</li><li><a href="/mov-to-mp4/">iPhone-os MOV → MP4</a></li><li><a href="/video-to-gif/">Klipből GIF</a> (<a href="/guides/make-a-gif-from-a-video/">útmutató</a>)</li></ul>
+<h2>Papírmunka</h2>
+<ul><li><a href="/jpg-to-pdf/">Dallista- vagy szerződésfotók egyetlen PDF-be</a></li><li><a href="/merge-pdf/">Technikai rider, színpadterv és számla egyesítése</a></li></ul>
+<h2>Készítette</h2>
+<p><a href="https://www.mattcutillo.com/">Matthew Cutillo</a>, Long Island-i zenész. <a href="https://www.youtube.com/@matthewcutillo/streams">Élő adások a YouTube-on</a> · <a href="https://mattcutillo.bandcamp.com">Bandcamp</a> · <a href="https://blueprint.mattcutillo.com/">Double Platinum Blueprint előadóknak</a> · <a href="https://www.etsy.com/shop/MattCeeWorld">MattCeeWorld az Etsyn</a></p>`,
+    },
+  };
 }

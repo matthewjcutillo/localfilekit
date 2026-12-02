@@ -86,7 +86,7 @@ const toAudio = (from, F, to, accept, about, use) => {
       [`Can I convert several ${F} files at once?`, 'Yes. Add as many as you like and they are converted one after another.'],
       ['Are my files uploaded?', local],
     ],
-    related: [to === 'mp3' ? 'video-to-mp3' : 'wav-to-mp3', 'mp4-to-mp3', 'compress-video'],
+    related: [to === 'mp3' ? 'video-to-mp3' : 'wav-to-mp3', 'compress-mp3', 'mp4-to-mp3'],
   };
 };
 const toVideo = (from, F, to, accept, about) => {
@@ -204,7 +204,7 @@ export const tools = [
       ['Can I convert YouTube videos here?', 'No. This tool works with video files already on your device. Downloading from YouTube goes against its terms.'],
       ['Are my videos uploaded?', local],
     ],
-    related: ['video-to-mp3', 'm4a-to-mp3', 'compress-video'],
+    related: ['video-to-mp3', 'compress-mp3', 'm4a-to-mp3', 'compress-video'],
   },
   {
     slug: 'video-to-mp3', cat: 'av', family: 'audio', accept: 'video/*,.mkv,.mov,.avi,.webm',
@@ -220,7 +220,7 @@ export const tools = [
       ['Why did the first conversion take longer?', 'Some formats need the full converter, about 30 MB, which downloads once and is then cached by your browser.'],
       ['Are my videos uploaded?', local],
     ],
-    related: ['mp4-to-mp3', 'wav-to-mp3', 'video-converter'],
+    related: ['mp4-to-mp3', 'compress-mp3', 'wav-to-mp3', 'video-converter'],
   },
   {
     slug: 'wav-to-mp3', cat: 'av', family: 'audio', accept: 'audio/wav,.wav,audio/*',
@@ -236,7 +236,7 @@ export const tools = [
       ['Can I convert other audio files?', 'Yes. FLAC, OGG, AAC and M4A files work too, depending on your browser.'],
       ['Are my files uploaded?', local],
     ],
-    related: ['m4a-to-mp3', 'mp4-to-mp3', 'video-to-mp3'],
+    related: ['compress-mp3', 'm4a-to-mp3', 'mp4-to-mp3', 'video-to-mp3'],
   },
   {
     slug: 'm4a-to-mp3', cat: 'av', family: 'audio', accept: 'audio/*,.m4a,.aac',
@@ -252,7 +252,25 @@ export const tools = [
       ['Will purchased iTunes songs convert?', 'Only songs without copy protection (DRM).'],
       ['Are my files uploaded?', local],
     ],
-    related: ['wav-to-mp3', 'mp4-to-mp3', 'video-to-mp3'],
+    related: ['compress-mp3', 'wav-to-mp3', 'mp4-to-mp3'],
+  },
+  {
+    slug: 'compress-mp3', cat: 'av', family: 'audio', mode: 'compress', accept: 'audio/mpeg,.mp3,audio/*',
+    name: 'Compress MP3', blurb: 'Lower the bitrate to shrink MP3 files',
+    title: 'Compress MP3 – Reduce MP3 File Size Free (320 to 128 kbps), No Upload',
+    desc: 'Make MP3 files smaller by lowering the bitrate, for example from 320 to 128, 96 or 64 kbps, with a mono option for speech. Free, in your browser, no upload.',
+    h1: 'Compress MP3 files',
+    lead: 'Shrink MP3s for email, websites and podcasts by re-encoding them at a lower bitrate.',
+    intro: 'A 4-minute song at 320 kbps is about 9.6 MB. At 128 kbps it is about 3.8 MB and still sounds good on phones and laptops; at 64 kbps mono, a spoken recording drops to about 1.9 MB. Every file is re-encoded right on your device.',
+    steps: ['Pick a bitrate. 128 kbps suits music; 96 or 64 kbps suits speech.', 'Choose Mono for voice memos, talks and podcasts to halve the size again.', 'Choose your MP3 files or drop them in the box.', 'Download each smaller MP3, or all of them as a ZIP.'],
+    faq: [
+      ['How much smaller will my MP3 get?', 'The size follows the bitrate. Going from 320 to 128 kbps saves about 60%, and 64 kbps mono saves about 80%. If a file is already at or below the bitrate you pick, the original is kept.'],
+      ['Which bitrate should I choose?', '128 kbps for music you share or post, 96 kbps for background music on a website, and 64 kbps mono for speech, voice memos and podcasts.'],
+      ['Will it sound worse?', 'Each step down removes some detail. 128 kbps sounds fine to most listeners; below 96 kbps, cymbals and reverb start to sound watery, which matters less for voice.'],
+      ['Can I compress other audio formats?', 'Yes. M4A, WAV, OGG and FLAC also work, depending on your browser, and come out as MP3.'],
+      ['Are my files uploaded?', local],
+    ],
+    related: ['wav-to-mp3', 'm4a-to-mp3', 'mp4-to-mp3'],
   },
   {
     slug: 'video-converter', cat: 'av', family: 'video', mode: 'convert', to: 'mp4',

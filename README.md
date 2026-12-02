@@ -20,6 +20,7 @@ consent message (Privacy & messaging) for EU/UK visitors.
 
 ## Files
 - src/tools.mjs: page content (titles, descriptions, steps, FAQ) for every tool
+- src/i18n/*.mjs: the 7 other languages; each exports ui (labels), translateTool (tool pages) and guides(name) (translated guides and the musicians page, keyed by the English page key; English links inside are pointed at the same language by build.mjs)
 - src/assets/js: tool code (image.js, audio.js, video.js, pdf.js)
 - vendor/: pdf-lib, pdf.js, ffmpeg.wasm, lamejs, JSZip (see vendor/VERSIONS.txt)
 
