@@ -61,9 +61,9 @@ function adSlot(key) {
   return `<div class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="${esc(cfg.adsenseClient)}" data-ad-slot="${esc(slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>`;
 }
 
-function layout({ title, desc, pathname, body, schema = [], noindex = false, L = EN, alts = null }) {
+function layout({ title, desc, pathname, body, schema = [], noindex = false, L = EN, alts = null, hreflangOn = true }) {
   const url = SITE + pathname;
-  const hreflang = alts ? LANGS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${SITE}${alts[x.lang]}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${alts.en}">` : '';
+  const hreflang = alts && hreflangOn ? LANGS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${SITE}${alts[x.lang]}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${alts.en}">` : '';
   const switcher = alts ? `<details class="langs"><summary>🌐 ${L.langName}</summary><div>${LANGS.filter((x) => x !== L).map((x) => `<a href="${alts[x.lang]}" hreflang="${x.lang}" lang="${x.lang}">${x.langName}</a>`).join('')}</div></details>` : '';
   const t9n = L !== EN ? `<script>window.LFK_T=${JSON.stringify({ s: L.strings, p: L.patterns }).replace(/</g, '\\u003c')}</script>` : '';
   return `<!doctype html>
@@ -75,7 +75,7 @@ function layout({ title, desc, pathname, body, schema = [], noindex = false, L =
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 ${hreflang}
-${noindex ? '<meta name="robots" content="noindex">' : ''}
+${noindex ? '<meta name="robots" content="noindex, follow">' : ''}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="${L.locale}">
 <meta property="og:site_name" content="${esc(NAME)}">
@@ -103,7 +103,7 @@ ${schema.map(ld).join('\n')}
 ${body}
 </div></main>
 <footer class="site"><div class="wrap">
-<nav aria-label="Site"><a href="${L.prefix}/guides/">${L.footNav.guides || 'Guides'}</a><a href="/about/">${L.footNav.about}</a><a href="/privacy/">${L.footNav.privacy}</a><a href="/terms/">${L.footNav.terms}</a><a href="/contact/">${L.footNav.contact}</a></nav>
+<nav aria-label="Site"><a href="${L.prefix}/guides/">${L.footNav.guides || 'Guides'}</a><a href="/about/">${L.footNav.about}</a><a href="/privacy/">${L.footNav.privacy}</a><a href="/terms/">${L.footNav.terms}</a><a href="/contact/">${L.footNav.contact}</a><a href="/changelog/">${L === EN ? 'What’s new' : 'Changelog'}</a></nav>
 ${findUs(L)}
 ${badges()}
 <div>© ${YEAR} ${esc(NAME)}. ${L.footer}</div>
@@ -130,6 +130,31 @@ function howToHeading(t, L, en) {
   return L.howTo + ': ' + esc(L.lang === 'de' ? t.h1 : lcFirst(t.h1));
 }
 
+
+// Exact-size and preset-resize pages are near-variants of one tool. They stay usable in every
+// language, but only the English versions are indexed and listed in the sitemap.
+const isVariant = (t) => t.cat === 'size';
+
+// Rough guide to what fits in a file size: a typical photo saved as a good-quality JPEG
+// needs about 1 bit per pixel; busy detail needs more, plain backgrounds less.
+const SIZE_STEPS = [10, 15, 20, 30, 40, 50, 100, 150, 200, 300, 500, 1000, 2000, 5000];
+function sizeGuide(t) {
+  const kb = t.target;
+  const px = (k) => Math.sqrt((k * 1024 * 8) / 1.0 / 1.5);
+  const dims = (k) => { const h = px(k); return `about ${Math.round(h * 1.5 / 10) * 10} × ${Math.round(h / 10) * 10}`; };
+  const label = (k) => (k >= 1000 ? `${k / 1000} MB` : `${k} KB`);
+  const near = SIZE_STEPS.filter((k) => k !== kb).sort((a, b) => Math.abs(Math.log(a / kb)) - Math.abs(Math.log(b / kb))).slice(0, 4).sort((a, b) => a - b);
+  const rows = [kb, ...near].sort((a, b) => a - b).map((k) => `<tr${k === kb ? ' class="here"' : ''}><td>${label(k)}</td><td>${dims(k)} px</td><td>${(Math.round(k * 1024 * 8 / 1e5) / 10).toLocaleString('en-US')} MP</td></tr>`).join('');
+  const tip = kb <= 30
+    ? `At ${label(kb)} there is room for a small picture only, about the size of an ID photo or a signature on screen. Crop tightly around the face or the signature first: every pixel you cut away leaves more of the ${label(kb)} for the part that matters, so it stays sharp.`
+    : kb <= 200
+      ? `${label(kb)} is plenty for a clear photo on a phone screen or in a web form. If the result looks soft, crop away empty background before compressing, or resize it to the width the site will actually show.`
+      : `At ${label(kb)} a photo can keep most of its detail. If your file is already under ${label(kb)}, the tool leaves it as close to the original as it can.`;
+  return `<h2>What fits in ${label(kb)}?</h2>
+<p>A typical photo saved as a good-quality JPEG takes about 1 bit per pixel. Busy scenes such as leaves or crowds need more, and plain backgrounds need less, so treat these numbers as a starting point, not a rule.</p>
+<table class="sizes"><thead><tr><th>File size</th><th>Photo size (3:2)</th><th>Megapixels</th></tr></thead><tbody>${rows}</tbody></table>
+<p>${tip}</p>`;
+}
 
 // English tool pages link to the guide that walks through them.
 const GUIDE_LINKS = {
@@ -183,7 +208,7 @@ ${adSlot('top')}
 <div class="prose">
 <h2>${howToHeading(t, L, en)}</h2>
 <ol class="steps">${t.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
-<p>${esc(t.intro)}</p>${guideLink(en, L)}
+<p>${esc(t.intro)}</p>${L === EN && t.mode === 'compress' && t.target ? sizeGuide(t) : ''}${guideLink(en, L)}
 <h2>${S ? S.freeH : 'Free, private and no sign-up'}</h2>
 <p>${S ? esc(S.freeP(NAME)) : `${esc(NAME)} runs entirely in your web browser. Your files are processed on your own device and are never sent to a server, so they stay private and there are no upload waits, no account and no watermark.`}</p>
 <h2>${S ? S.questions : 'Questions'}</h2>
@@ -199,7 +224,8 @@ ${adSlot('bottom')}
     crumbs([[L.home, `${L.prefix}/`], [catName(L, cat), `${L.prefix}/#${cat.id}`], [t.name, `${L.prefix}/${t.slug}/`]]),
   ];
   const alts = altsFor((x) => toolPath(x, en));
-  return layout({ title: t.title, desc: t.desc, pathname: `${L.prefix}/${t.slug}/`, body, schema, L, alts });
+  const variant = isVariant(bySlug[en]);
+  return layout({ title: t.title, desc: t.desc, pathname: `${L.prefix}/${t.slug}/`, body, schema, L, alts, hreflangOn: !variant, noindex: variant && L !== EN });
 }
 
 function homePage(L = EN) {
@@ -418,6 +444,21 @@ const pages = {
 <p>We may update these terms at any time. Continued use of the site means you accept the current terms.</p>
 <h2>Contact</h2>
 <p>See our <a href="/contact/">contact page</a>.</p>`],
+  changelog: ['What’s new', `What’s new – ${NAME}`, `Recent changes and new tools on ${NAME}.`, `
+<h1>What’s new</h1>
+<p>${esc(NAME)} is looked after by hand. New tools and fixes are listed here, newest first. Have an idea or found a bug? <a href="/contact/">Tell us</a>.</p>
+<h2>December 2026</h2>
+<ul>
+<li><b>Dec 5:</b> Each “compress to an exact size” page now shows what fits in that size (photo dimensions and megapixels), with tips for keeping tiny files sharp. Translated copies of the exact-size pages are no longer listed for search, so each language keeps its main tools.</li>
+<li><b>Dec 2:</b> New <a href="/compress-mp3/">MP3 compressor</a>. New guides for <a href="/guides/voice-memo-to-mp3/">voice memos</a>, <a href="/guides/shrink-video-for-email-or-whatsapp/">shrinking video for email or WhatsApp</a>, <a href="/guides/make-a-gif-from-a-video/">making a GIF from a video</a> and more, plus a <a href="/tools-for-musicians/">page of tools for musicians</a>. Pages load more steadily on phones and links are easier to read.</li>
+<li><b>Dec 1:</b> About page and footer updated.</li>
+</ul>
+<h2>November 2026</h2>
+<ul>
+<li><b>Nov 28:</b> <a href="/guides/">Guides</a> section, starting with <a href="/guides/compress-photo-under-100kb-for-online-form/">photos under 100 KB for online forms</a>, <a href="/guides/convert-iphone-video-to-mp4-or-mp3/">iPhone video to MP4 or MP3</a> and <a href="/guides/social-media-image-sizes/">social media image sizes</a>. New exact sizes from 10 KB to 5 MB and resize presets for Instagram, YouTube, LinkedIn, Pinterest, Twitch, Etsy, Shopify and Zoom.</li>
+<li><b>Nov 25:</b> The site in Spanish, Portuguese, German, Russian, Greek, Hungarian and Georgian. Search box on the home page, paste images straight from the clipboard, and install the site as an app that works offline.</li>
+<li><b>Nov 24:</b> ${esc(NAME)} launched with image, audio, video and PDF tools that run in your browser.</li>
+</ul>`],
   contact: ['Contact', `Contact – ${NAME}`, `Get in touch with ${NAME}.`, `
 <h1>Contact</h1>
 <p>Questions, bug reports and tool ideas are welcome.</p>
@@ -477,7 +518,7 @@ for (const L of OTHER) {
 write('404.html', layout({ title: `Page not found – ${NAME}`, desc: 'Page not found.', pathname: '/404/', noindex: true, body: `<h1>Page not found</h1><p class="lead">That page doesn’t exist. Pick a tool below.</p><div class="grid">${tools.slice(0, 12).map(tile).join('')}</div>` }));
 
 const urls = ['/', ...tools.map((t) => `/${t.slug}/`), ...Object.keys(pages).map((p) => `/${p}/`)];
-const pairs = [LANGS.map((x) => `${x.prefix}/`), ...tools.map((t) => LANGS.map((x) => toolPath(x, t.slug))), ...TKEYS.map((k) => LANGS.map((x) => pagePath(x, k)))];
+const pairs = [LANGS.map((x) => `${x.prefix}/`), ...tools.filter((t) => !isVariant(t)).map((t) => LANGS.map((x) => toolPath(x, t.slug))), ...TKEYS.map((k) => LANGS.map((x) => pagePath(x, k)))];
 const alt = (g) => LANGS.map((x, i) => `<xhtml:link rel="alternate" hreflang="${x.lang}" href="${SITE}${g[i]}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${g[0]}"/>`;
 const altFor = Object.fromEntries(pairs.flatMap((g) => g.map((u) => [u, alt(g)])));
 const allUrls = [...urls, ...pairs.flatMap((g) => g.slice(1))];
