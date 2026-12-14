@@ -113,5 +113,6 @@ details.langs div{position:absolute;right:0;top:1.6em;z-index:20;background:var(
 details.langs div a{display:block;padding:6px 14px;white-space:nowrap}
 footer.site .findus{margin:0 0 8px}
 footer.site .madeby{margin:6px 0 0}
+footer.site .support{margin:0 0 8px}
 footer.site .badges{margin:0 0 8px}
 .prose table.sizes tr.here td{font-weight:600;background:#eef4ff}
