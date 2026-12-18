@@ -186,6 +186,11 @@ const GUIDE_LINKS = {
   'jpg-to-pdf': ['/guides/turn-phone-photos-into-one-pdf/', 'How to turn phone photos into one PDF'],
   'resize-image-for-youtube-thumbnail': ['/guides/youtube-image-sizes/', 'YouTube image sizes'],
   'resize-image-for-instagram': ['/guides/social-media-image-sizes/', 'Social media image sizes cheat sheet'],
+  'webp-to-jpg': ['/guides/open-webp-image-as-jpg/', 'How to Open a WebP Image as a JPG'],
+  'merge-pdf': ['/guides/merge-pdf-files-without-uploading/', 'How to Merge PDF Files Without Uploading Them'],
+  'compress-jpeg': ['/guides/compress-jpeg-without-losing-quality/', 'How to Compress a JPEG Without Losing Quality'],
+  'wav-to-mp3': ['/guides/convert-wav-recording-to-mp3/', 'How to Convert a WAV Recording to MP3'],
+  'split-pdf': ['/guides/take-one-page-out-of-a-pdf/', 'How to Take One Page Out of a PDF'],
 };
 const GUIDE_LABEL = { en: 'Guide', es: 'Guía', pt: 'Guia', de: 'Anleitung', ru: 'Руководство', el: 'Οδηγός', hu: 'Útmutató', ka: 'გზამკვლევი' };
 function guideLink(en, L) {
@@ -303,7 +308,7 @@ const pages = {
   guides: ['Guides', `Guides – ${NAME}`, `Practical how-to guides for compressing, converting and combining files for free with ${NAME}.`, `
 <h1>Guides</h1>
 <p class="lead">Short, practical answers to everyday file jobs, each with a free tool that runs in your browser.</p>
-<ul><li><a href="/guides/compress-photo-under-100kb-for-online-form/">How to Compress a Photo Under 100 KB for an Online Form</a></li><li><a href="/guides/convert-iphone-video-to-mp4-or-mp3/">How to Convert an iPhone Video (MOV) to MP4 or MP3</a></li><li><a href="/guides/turn-phone-photos-into-one-pdf/">How to Turn Phone Photos Into One PDF</a></li><li><a href="/guides/social-media-image-sizes/">Social Media Image Sizes Cheat Sheet (Instagram, Facebook, X, LinkedIn, Pinterest)</a></li><li><a href="/guides/youtube-image-sizes/">YouTube Image Sizes: Thumbnail, Banner, Profile Picture and Watermark</a></li><li><a href="/guides/compress-press-kit-photo-for-email/">How to Compress a Press-Kit Photo for Email</a></li><li><a href="/guides/voice-memo-to-mp3/">How to Turn a Voice Memo Into an MP3</a></li><li><a href="/guides/live-stream-video-to-mp3/">How to Pull the Audio From a Live-Stream Video as MP3</a></li><li><a href="/guides/shrink-video-for-email-or-whatsapp/">How to Shrink a Video to Send by Email or WhatsApp</a></li><li><a href="/guides/make-a-gif-from-a-video/">How to Make a GIF From a Video Clip</a></li><li><a href="/guides/etsy-product-photo-size/">Etsy Product Photo and Banner Sizes</a></li><li><a href="/guides/podcast-and-audiobook-cover-size/">Podcast and Audiobook Cover Size</a></li></ul>
+<ul><li><a href="/guides/compress-photo-under-100kb-for-online-form/">How to Compress a Photo Under 100 KB for an Online Form</a></li><li><a href="/guides/convert-iphone-video-to-mp4-or-mp3/">How to Convert an iPhone Video (MOV) to MP4 or MP3</a></li><li><a href="/guides/turn-phone-photos-into-one-pdf/">How to Turn Phone Photos Into One PDF</a></li><li><a href="/guides/social-media-image-sizes/">Social Media Image Sizes Cheat Sheet (Instagram, Facebook, X, LinkedIn, Pinterest)</a></li><li><a href="/guides/youtube-image-sizes/">YouTube Image Sizes: Thumbnail, Banner, Profile Picture and Watermark</a></li><li><a href="/guides/compress-press-kit-photo-for-email/">How to Compress a Press-Kit Photo for Email</a></li><li><a href="/guides/voice-memo-to-mp3/">How to Turn a Voice Memo Into an MP3</a></li><li><a href="/guides/live-stream-video-to-mp3/">How to Pull the Audio From a Live-Stream Video as MP3</a></li><li><a href="/guides/shrink-video-for-email-or-whatsapp/">How to Shrink a Video to Send by Email or WhatsApp</a></li><li><a href="/guides/make-a-gif-from-a-video/">How to Make a GIF From a Video Clip</a></li><li><a href="/guides/etsy-product-photo-size/">Etsy Product Photo and Banner Sizes</a></li><li><a href="/guides/podcast-and-audiobook-cover-size/">Podcast and Audiobook Cover Size</a></li><li><a href="/guides/open-webp-image-as-jpg/">How to Open a WebP Image as a JPG</a></li><li><a href="/guides/merge-pdf-files-without-uploading/">How to Merge PDF Files Without Uploading Them</a></li><li><a href="/guides/compress-jpeg-without-losing-quality/">How to Compress a JPEG Without Losing Quality</a></li><li><a href="/guides/convert-wav-recording-to-mp3/">How to Convert a WAV Recording to MP3</a></li><li><a href="/guides/take-one-page-out-of-a-pdf/">How to Take One Page Out of a PDF</a></li></ul>
 <p>Gigging, streaming or releasing music? See <a href="/tools-for-musicians/">free file tools for musicians</a>.</p>`],
   'guides/compress-photo-under-100kb-for-online-form': ['Compress a photo under 100 KB', `How to Compress a Photo Under 100 KB for an Online Form – ${NAME}`, `Shrink a phone photo or scan below 100 KB (or 50 KB, 20 KB) for job, exam and ID forms, free and without uploading it anywhere.`, `
 <h1>How to compress a photo under 100 KB for an online form</h1>
@@ -403,6 +408,65 @@ const pages = {
 <table><thead><tr><th>Where</th><th>Size</th></tr></thead><tbody><tr><td>Apple Podcasts</td><td>1400 × 1400 to 3000 × 3000, square, JPG or PNG</td></tr><tr><td>Spotify podcasts</td><td>square, high resolution (3000 × 3000 is safe)</td></tr><tr><td>Audiobook stores</td><td>square; 3000 × 3000 covers most stores</td></tr><tr><td>Album art for music distributors</td><td>3000 × 3000 (<a href="/resize-image-for-album-cover/">Resize</a>)</td></tr></tbody></table>
 <h2>Design for a tiny tile</h2>
 <ul><li>Most people see your cover at thumbnail size, so use big words and one clear image.</li><li>Keep text away from the edges.</li><li>If a store rejects the file size, use <a href="/compress-image-to-2mb/">Compress Image to 2 MB</a>.</li></ul>`],
+  'guides/open-webp-image-as-jpg': ['Open a WebP image as a JPG', `How to Open a WebP Image as a JPG – ${NAME}`, `Saved a picture from a website and it won't open or upload? Turn the WebP file into a JPG that works everywhere, free in your browser with no upload.`, `
+<h1>How to open a WebP image as a JPG</h1>
+<p class="lead">Open <a href="/webp-to-jpg/">WebP to JPG</a>, add the file, and download a JPG that opens in any app and uploads to any site.</p>
+<h2>Why WebP files cause trouble</h2>
+<p>Many websites now serve their images as WebP because the files are small. When you save one, older photo viewers, some editing apps and plenty of upload forms refuse it. JPG works on every phone, computer and website.</p>
+<h2>Step by step</h2>
+<ol><li>Save the image to your phone or computer.</li><li>Open <a href="/webp-to-jpg/">WebP to JPG</a> and add the file. You can add several at once.</li><li>Download the JPG, or a ZIP if you converted more than one.</li></ol>
+<h2>Need a transparent background?</h2>
+<p>JPG has no transparency, so logos and cut-out images get a white background. Use <a href="/webp-to-png/">WebP to PNG</a> to keep it.</p>
+<h2>Is it private?</h2>
+<p>Yes. The conversion happens in your browser on your own device. The image is never uploaded.</p>
+<p>Related: <a href="/jpg-to-webp/">JPG to WebP</a> · <a href="/compress-jpeg/">Compress JPEG</a></p>`],
+  'guides/merge-pdf-files-without-uploading': ['Merge PDF files without uploading them', `How to Merge PDF Files Without Uploading Them – ${NAME}`, `Combine several PDFs into one file in the order you want, free and private: the files are joined in your browser and never leave your device.`, `
+<h1>How to merge PDF files without uploading them</h1>
+<p class="lead">Open <a href="/merge-pdf/">Merge PDF</a>, add your PDFs, put them in order, and download one combined file.</p>
+<h2>Why it matters where the joining happens</h2>
+<p>Contracts, tax papers, medical forms and bank statements are the PDFs people combine most, and they are the last files anyone should hand to an unknown server. Here the joining runs in your browser, so the documents stay on your device.</p>
+<h2>Step by step</h2>
+<ol><li>Open <a href="/merge-pdf/">Merge PDF</a>.</li><li>Add the PDFs you want to combine.</li><li>Drag them into the order the pages should appear.</li><li>Download the merged PDF.</li></ol>
+<h2>Have photos instead of PDFs?</h2>
+<p>Turn them into a PDF first with <a href="/jpg-to-pdf/">JPG to PDF</a>, then merge. See <a href="/guides/turn-phone-photos-into-one-pdf/">how to turn phone photos into one PDF</a>.</p>
+<h2>A page is sideways or not needed?</h2>
+<p>Fix it with <a href="/rotate-pdf/">Rotate PDF</a>, or pull out only the pages you want with <a href="/split-pdf/">Split PDF</a>.</p>`],
+  'guides/compress-jpeg-without-losing-quality': ['Compress a JPEG without losing quality', `How to Compress a JPEG Without Losing Quality – ${NAME}`, `Make a JPEG photo much smaller while it still looks the same on screen, free in your browser with no upload and no watermark.`, `
+<h1>How to compress a JPEG without losing quality</h1>
+<p class="lead">Open <a href="/compress-jpeg/">Compress JPEG</a>, add your photos, and download smaller copies that look the same on a phone or computer screen.</p>
+<h2>How a JPEG gets smaller and still looks good</h2>
+<p>Phone cameras save photos with far more detail than a screen shows. Compression drops the detail your eye can't see, so a 4 MB photo can often become 500 KB with no visible change. Shrinking the pixel size helps even more when the photo is only for the web or email.</p>
+<h2>Step by step</h2>
+<ol><li>Open <a href="/compress-jpeg/">Compress JPEG</a>.</li><li>Add one photo or a whole batch.</li><li>Compare the before and after sizes.</li><li>Download the smaller copies, and keep your originals for printing.</li></ol>
+<h2>Need a set file size?</h2>
+<p>Forms and websites often cap uploads. Use <a href="/compress-jpeg-to-500kb/">500 KB</a>, <a href="/compress-jpeg-to-200kb/">200 KB</a>, <a href="/compress-jpeg-to-100kb/">100 KB</a> or <a href="/compress-jpeg-to-50kb/">50 KB</a>.</p>
+<h2>Is it private?</h2>
+<p>Yes. Your photos are compressed in your browser and never uploaded.</p>
+<p>Related: <a href="/resize-image/">Resize Image</a> · <a href="/guides/compress-photo-under-100kb-for-online-form/">Compress a photo under 100 KB</a></p>`],
+  'guides/convert-wav-recording-to-mp3': ['Convert a WAV recording to MP3', `How to Convert a WAV Recording to MP3 – ${NAME}`, `Turn a large WAV recording or mix into an MP3 that is about a tenth of the size and plays anywhere, free in your browser with no upload.`, `
+<h1>How to convert a WAV recording to MP3</h1>
+<p class="lead">Open <a href="/wav-to-mp3/">WAV to MP3</a>, add the recording, pick a quality, and download the MP3.</p>
+<h2>Why convert</h2>
+<p>WAV is uncompressed, so one minute of stereo takes about 10 MB. That is great for recording and mixing, and heavy for email, chat apps and phones. An MP3 at 320 kbps sounds close to the original at around a quarter of the size, and 192 kbps is smaller still.</p>
+<h2>Step by step</h2>
+<ol><li>Export or copy the WAV file to your device.</li><li>Open <a href="/wav-to-mp3/">WAV to MP3</a> and add it.</li><li>Choose 320 kbps for music or 128 kbps for speech.</li><li>Download the MP3.</li></ol>
+<h2>Keep the WAV</h2>
+<p>Hold on to the original WAV for mastering, distribution or any later edits. Share the MP3.</p>
+<h2>Still too big to send?</h2>
+<p><a href="/compress-mp3/">Compress MP3</a> brings a long file down further. For phone recordings, see <a href="/guides/voice-memo-to-mp3/">how to turn a voice memo into an MP3</a>.</p>
+<p>Everything runs in your browser; the audio is never uploaded.</p>`],
+  'guides/take-one-page-out-of-a-pdf': ['Take one page out of a PDF', `How to Take One Page Out of a PDF – ${NAME}`, `Save one page, or a few pages, from a PDF as a new file, free and private in your browser with no upload.`, `
+<h1>How to take one page out of a PDF</h1>
+<p class="lead">Open <a href="/split-pdf/">Split PDF</a>, add the file, choose the page you need, and download it as its own PDF.</p>
+<h2>When this helps</h2>
+<p>Sending only the signature page of a contract, one month from a long statement, a single form from a packet, or one chapter of a manual, without passing on the whole document.</p>
+<h2>Step by step</h2>
+<ol><li>Open <a href="/split-pdf/">Split PDF</a>.</li><li>Add your PDF.</li><li>Enter the page number, or a range such as 3-5.</li><li>Download the new PDF with only those pages.</li></ol>
+<h2>Want it as a picture instead?</h2>
+<p><a href="/pdf-to-jpg/">PDF to JPG</a> saves each page as an image you can post or text.</p>
+<h2>Is it private?</h2>
+<p>Yes. The PDF is split in your browser on your own device and never uploaded.</p>
+<p>Related: <a href="/merge-pdf/">Merge PDF</a> · <a href="/rotate-pdf/">Rotate PDF</a></p>`],
   'tools-for-musicians': ['Free tools for musicians', `Free File Tools for Musicians and Performers – ${NAME}`, `Free, private browser tools for the files a working musician handles: promo photos, album art, voice memos, stream audio, video clips and PDF set lists.`, `
 <h1>Free file tools for musicians</h1>
 <p class="lead">${esc(NAME)} was built by a working musician. These are the tools that cover the everyday file jobs of gigging, streaming and releasing music. Nothing is uploaded.</p>
