@@ -57,7 +57,7 @@ const pagePath = (L, key) => {
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
-const MAKER = { '@type': 'Person', name: 'Matthew Cutillo', url: 'https://www.mattcutillo.com/', sameAs: ['https://www.mattcutillo.com/links.html', 'https://www.youtube.com/@matthewcutillo', 'https://blueprint.mattcutillo.com/', 'https://www.etsy.com/shop/MattCeeWorld', 'https://mattcutillo.bandcamp.com', 'https://x.com/cutillomatt', 'https://www.linkedin.com/in/matthewcutillo/', 'https://github.com/matthewjcutillo', 'https://dev.to/mattcutillo', 'https://hashnode.com/@mattcutillo', 'https://peerlist.io/mattcutillo', 'https://payhip.com/MattCeeWorld', 'https://www.discogs.com/artist/18510476-Matt-Cutillo', 'https://matthewcutillo.substack.com', 'https://www.youtube.com/@OneWordAtlas', 'https://www.youtube.com/@EmBark5', 'https://www.youtube.com/@YallaSababaTV', 'https://www.patreon.com/c/SaltwaternSunshineLIVE', 'https://www.twitch.tv/matthewcutillo', 'https://kick.com/matthewcutillo', 'https://rumble.com/user/mattcut', 'https://mattcutillo.locals.com'] };
+const MAKER = { '@type': 'Person', name: 'Matthew Cutillo', url: 'https://www.mattcutillo.com/', sameAs: ['https://www.mattcutillo.com/links.html', 'https://www.youtube.com/@matthewcutillo', 'https://blueprint.mattcutillo.com/', 'https://www.etsy.com/shop/MattCeeWorld', 'https://mattcutillo.bandcamp.com', 'https://x.com/cutillomatt', 'https://www.linkedin.com/in/matthewcutillo/', 'https://github.com/matthewjcutillo', 'https://dev.to/mattcutillo', 'https://hashnode.com/@mattcutillo', 'https://payhip.com/MattCeeWorld', 'https://www.discogs.com/artist/18510476-Matt-Cutillo', 'https://matthewcutillo.substack.com', 'https://www.youtube.com/@OneWordAtlas', 'https://www.youtube.com/@EmBark5', 'https://www.youtube.com/@YallaSababaTV', 'https://www.patreon.com/c/SaltwaternSunshineLIVE', 'https://www.twitch.tv/matthewcutillo', 'https://kick.com/matthewcutillo', 'https://rumble.com/user/mattcut', 'https://mattcutillo.locals.com'] };
 
 const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f6feb"/><path d="M9 7h9l5 5v13H9z" fill="#fff"/><path d="M18 7v5h5" fill="#cfe0ff"/><path d="M12 19l4 4 4-4M16 23v-8" stroke="#1f6feb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -118,7 +118,7 @@ ${findUs(L)}
 ${badges()}
 ${support(L)}
 <div>© ${YEAR} ${esc(NAME)}. ${L.footer}</div>
-<div class="madeby">Made by <a href="https://www.mattcutillo.com/" rel="noopener">Matthew Cutillo</a>, live musician · <a href="https://www.youtube.com/@matthewcutillo/streams" rel="noopener">Watch the live streams</a> · <a href="https://blueprint.mattcutillo.com/" rel="noopener">Double Platinum Blueprint for performers</a> · <a href="https://www.etsy.com/shop/MattCeeWorld" rel="noopener">Printables, travel phrase cards and merch on Etsy</a> · <a href="https://payhip.com/MattCeeWorld" rel="noopener">MattCeeWorld shop</a> · <a href="https://payhip.com/b/lsgIQ" rel="noopener">2027 Dream Big Planner</a> · <a href="https://mattcutillo.bandcamp.com" rel="noopener">Music on Bandcamp</a> · <a href="https://www.patreon.com/c/SaltwaternSunshineLIVE" rel="noopener">Patreon</a> · <a href="https://www.twitch.tv/matthewcutillo" rel="noopener">Twitch</a> · <a href="https://kick.com/matthewcutillo" rel="noopener">Kick</a> · <a href="https://www.mattcutillo.com/links.html" rel="noopener">All links</a> · Language channels: <a href="https://www.youtube.com/@OneWordAtlas" rel="noopener">One Word Atlas</a>, <a href="https://www.youtube.com/@EmBark5" rel="noopener">Bark5</a>, <a href="https://www.youtube.com/@YallaSababaTV" rel="noopener">Yalla Sababa</a></div>
+<div class="madeby">Made by <a href="https://www.mattcutillo.com/" rel="noopener">Matthew Cutillo</a>, live musician · <a href="https://www.youtube.com/@matthewcutillo/streams" rel="noopener">Watch the live streams</a> · <a href="https://blueprint.mattcutillo.com/" rel="noopener">Double Platinum Blueprint for performers</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/rightful-image-and-font-/iabfmhgioondgbbfombpnfjedldlmeid" rel="noopener">Rightful for web designers</a> · <a href="https://www.etsy.com/shop/MattCeeWorld" rel="noopener">Printables, travel phrase cards and merch on Etsy</a> · <a href="https://payhip.com/MattCeeWorld" rel="noopener">MattCeeWorld shop</a> · <a href="https://payhip.com/b/lsgIQ" rel="noopener">2027 Dream Big Planner</a> · <a href="https://mattcutillo.bandcamp.com" rel="noopener">Music on Bandcamp</a> · <a href="https://www.patreon.com/c/SaltwaternSunshineLIVE" rel="noopener">Patreon</a> · <a href="https://www.twitch.tv/matthewcutillo" rel="noopener">Twitch</a> · <a href="https://kick.com/matthewcutillo" rel="noopener">Kick</a> · <a href="https://www.mattcutillo.com/links.html" rel="noopener">All links</a> · Language channels: <a href="https://www.youtube.com/@OneWordAtlas" rel="noopener">One Word Atlas</a>, <a href="https://www.youtube.com/@EmBark5" rel="noopener">Bark5</a>, <a href="https://www.youtube.com/@YallaSababaTV" rel="noopener">Yalla Sababa</a></div>
 </div></footer>
 ${t9n}<script type="module" src="/assets/js/main.js"></script>
 </body>
@@ -207,6 +207,26 @@ function howToSchema(slug, title, body, L = EN) {
   const steps = [...ol[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
   return [{ '@context': 'https://schema.org', '@type': 'HowTo', name: title.replace(/ – .*$/, ''), inLanguage: L.lang, step: steps.map((text, i) => ({ '@type': 'HowToStep', position: i + 1, text })) }];
 }
+// One plain line on English tool pages about something else by the same maker, matched to the kind of tool.
+const EDGE = 'https://microsoftedge.microsoft.com/addons/detail/rightful-image-and-font-/iabfmhgioondgbbfombpnfjedldlmeid';
+const MAKER_LINE = {
+  image: `Building a website for a client? <a href="${EDGE}" rel="noopener">Rightful</a> is a free extension for Microsoft Edge that shows which pictures and fonts on a page may need a license.`,
+  av: 'Play, sing or DJ? <a href="https://blueprint.mattcutillo.com/" rel="noopener">Double Platinum Blueprint</a> is an app that builds you a plan for getting more paid gigs. $199, one payment.',
+  pdf: 'Planning next year? The <a href="https://payhip.com/b/lsgIQ" rel="noopener">2027 Dream Big Planner</a> is a 25-page printable PDF for goals, budget and travel savings. $13.',
+};
+MAKER_LINE.size = MAKER_LINE.image;
+const makerLine = (cat, L) => (L === EN && MAKER_LINE[cat] ? `<p class="maker"><b>From the maker of ${esc(NAME)}:</b> ${MAKER_LINE[cat]}</p>` : '');
+// Holiday row on the English home page: jobs people have at Christmas and New Year's, using tools already on the site.
+const HOLIDAY = [
+  ['compress-video', 'Make a Christmas video small enough to send'],
+  ['compress-photo-for-email', 'Shrink holiday photos for email'],
+  ['jpg-to-pdf', 'Put photos or gift receipts into one PDF'],
+  ['mov-to-mp4', 'Turn an iPhone video into one that plays on any device'],
+  ['video-to-mp3', 'Save the singing from a video as an MP3'],
+  ['video-to-gif', 'Make a GIF to text at midnight on New Year’s Eve'],
+];
+const holidayRow = () => `<section class="cat"><h2 id="holidays">Christmas and New Year’s photos and videos</h2>
+<div class="grid">${HOLIDAY.map(([slug, line]) => { const t = bySlug[slug]; return `<a class="tile" href="/${slug}/" data-k=""><b>${esc(line)}</b><span>${esc(t.name)}</span></a>`; }).join('')}</div></section>`;
 function toolPage(t, L = EN) {
   const en = t.en || t.slug;
   const cat = categories.find((c) => c.id === t.cat);
@@ -230,6 +250,7 @@ ${adSlot('top')}
 <h2>${S ? S.questions : 'Questions'}</h2>
 ${faqHtml(t.faq)}
 </div>
+${makerLine(cat.id, L)}
 ${adSlot('bottom')}
 <h2>${S ? S.related : 'Related tools'}</h2>
 <div class="grid">${[...related, ...more].slice(0, 6).map((x) => tile(x, L)).join('')}</div>
@@ -266,7 +287,7 @@ function homePage(L = EN) {
 <div class="promise"><span class="lock">🔒</span><div><b>${S ? S.promiseB : 'Your files never leave your device.'}</b><span>${S ? S.promiseP : 'Every tool works right here in your browser. Nothing is uploaded, so your photos, videos and documents stay private, and big files are done in seconds.'}</span></div></div>
 <div class="search"><input id="q" type="search" placeholder="${esc(S ? S.searchPh(list.length) : `Search ${list.length} tools: try “mp4 to mp3” or “100 kb”`)}" aria-label="Search" autocomplete="off"><p id="qnone" hidden>${S ? S.searchNone : 'No tool matches that yet. Try another word, like “compress” or “pdf”.'}</p></div>
 </div>
-${categories.map((c) => `<section class="cat"><h2 id="${c.id}">${esc(catName(L, c))}</h2>\n<div class="grid">${list.filter((t) => t.cat === c.id).map((t) => tile(t, L)).join('')}</div></section>`).join('\n')}
+${L === EN ? holidayRow() + '\n' : ''}${categories.map((c) => `<section class="cat"><h2 id="${c.id}">${esc(catName(L, c))}</h2>\n<div class="grid">${list.filter((t) => t.cat === c.id).map((t) => tile(t, L)).join('')}</div></section>`).join('\n')}
 ${adSlot('top')}
 <div class="prose">
 <h2>${S ? S.whyH(NAME) : `Why use ${esc(NAME)}?`}</h2>
@@ -479,7 +500,7 @@ const pages = {
 <h2>Paperwork</h2>
 <ul><li><a href="/jpg-to-pdf/">Set list or contract photos to one PDF</a></li><li><a href="/merge-pdf/">Merge a rider, stage plot and invoice</a></li></ul>
 <h2>Made by</h2>
-<p><a href="https://www.mattcutillo.com/">Matthew Cutillo</a>, a Long Island musician. <a href="https://www.youtube.com/@matthewcutillo/streams">Live streams on YouTube</a> · <a href="https://mattcutillo.bandcamp.com">Bandcamp</a> · <a href="https://blueprint.mattcutillo.com/">Double Platinum Blueprint for performers</a> · <a href="https://www.etsy.com/shop/MattCeeWorld">MattCeeWorld on Etsy</a></p>`],
+<p><a href="https://www.mattcutillo.com/">Matthew Cutillo</a>, a Long Island musician. <a href="https://www.youtube.com/@matthewcutillo/streams">Live streams on YouTube</a> · <a href="https://mattcutillo.bandcamp.com">Bandcamp</a> · <a href="https://blueprint.mattcutillo.com/">Double Platinum Blueprint for performers</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/rightful-image-and-font-/iabfmhgioondgbbfombpnfjedldlmeid" rel="noopener">Rightful for web designers</a> · <a href="https://www.etsy.com/shop/MattCeeWorld">MattCeeWorld on Etsy</a></p>`],
   about: ['About', `About ${NAME}`, `${NAME} offers free, private file tools that run in your browser.`, `
 <h1>About ${esc(NAME)}</h1>
 <p>${esc(NAME)} is a set of free tools for everyday file jobs: making photos smaller, converting image formats, pulling the audio out of a video, and merging or splitting PDFs.</p>
@@ -524,6 +545,7 @@ const pages = {
 <p>${esc(NAME)} is looked after by hand. New tools and fixes are listed here, newest first. Have an idea or found a bug? <a href="/contact/">Tell us</a>.</p>
 <h2>December 2026</h2>
 <ul>
+<li><b>Dec 22:</b> A <a href="/#holidays">Christmas and New Year’s row</a> on the home page gathers the tools for sending holiday photos and videos. Old listing links were taken out of the footer.</li>
 <li><b>Dec 14:</b> The tools stay free. A tip link (the Guitar String Fund) and Patreon were added to the footer for anyone who wants to support the site.</li>
 <li><b>Dec 5:</b> Each “compress to an exact size” page now shows what fits in that size (photo dimensions and megapixels), with tips for keeping tiny files sharp. Translated copies of the exact-size pages are no longer listed for search, so each language keeps its main tools.</li>
 <li><b>Dec 2:</b> New <a href="/compress-mp3/">MP3 compressor</a>. New guides for <a href="/guides/voice-memo-to-mp3/">voice memos</a>, <a href="/guides/shrink-video-for-email-or-whatsapp/">shrinking video for email or WhatsApp</a>, <a href="/guides/make-a-gif-from-a-video/">making a GIF from a video</a> and more, plus a <a href="/tools-for-musicians/">page of tools for musicians</a>. Pages load more steadily on phones and links are easier to read.</li>

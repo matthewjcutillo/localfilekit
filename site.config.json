@@ -11,10 +11,6 @@
   "googleSiteVerification": "",
   "findUs": [
     {
-      "name": "Uneed",
-      "url": "https://www.uneed.best/tool/localfilekit"
-    },
-    {
       "name": "DEV",
       "url": "https://dev.to/mattcutillo"
     },
@@ -23,16 +19,8 @@
       "url": "https://hashnode.com/@mattcutillo"
     },
     {
-      "name": "Peerlist",
-      "url": "https://peerlist.io/mattcutillo"
-    },
-    {
       "name": "SideProjectors",
       "url": "https://www.sideprojectors.com/user/profile/292667"
-    },
-    {
-      "name": "Fazier",
-      "url": "https://fazier.com"
     }
   ],
   "badges": [

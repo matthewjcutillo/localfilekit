@@ -116,3 +116,5 @@ footer.site .madeby{margin:6px 0 0}
 footer.site .support{margin:0 0 8px}
 footer.site .badges{margin:0 0 8px}
 .prose table.sizes tr.here td{font-weight:600;background:#eef4ff}
+
+.maker{max-width:720px;margin:18px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:15px}
