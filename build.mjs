@@ -613,7 +613,7 @@ for (const L of OTHER) {
     write(`${p.slice(1)}index.html`, layout({ title: g.title, desc: g.desc, pathname: p, L, alts: altsFor((x) => pagePath(x, key)), schema: howToSchema(key, g.title, body, L), body: `<p class="crumbs"><a href="${L.prefix}/">${L.home}</a> › ${esc(g.name)}</p><div class="prose">${body}</div>` }));
   }
 }
-write('404.html', layout({ title: `Page not found – ${NAME}`, desc: 'Page not found.', pathname: '/404/', noindex: true, body: `<h1>Page not found</h1><p class="lead">That page doesn’t exist. Pick a tool below.</p><div class="grid">${tools.slice(0, 12).map(tile).join('')}</div>` }));
+write('404.html', layout({ title: `Page not found – ${NAME}`, desc: 'Page not found.', pathname: '/404/', noindex: true, body: `<h1>Page not found</h1><p class="lead">That page doesn’t exist. Pick a tool below.</p><div class="grid">${tools.slice(0, 12).map((t) => tile(t)).join('')}</div>` }));
 
 const urls = ['/', ...tools.map((t) => `/${t.slug}/`), ...Object.keys(pages).map((p) => `/${p}/`)];
 const pairs = [LANGS.map((x) => `${x.prefix}/`), ...tools.filter((t) => !isVariant(t)).map((t) => LANGS.map((x) => toolPath(x, t.slug))), ...TKEYS.map((k) => LANGS.map((x) => pagePath(x, k)))];
